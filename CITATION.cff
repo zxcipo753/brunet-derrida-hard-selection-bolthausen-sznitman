@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper by Qian Peng and Peiwei Wu when using this manuscript or its verification materials."
+title: "The Bolthausen–Sznitman coalescent in exact-size Brunet–Derrida systems"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "2.1.0"
+repository-code: "https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman"
+# Zenodo concept DOI for all versions.
+doi: "10.5281/zenodo.25663444"
+license: MIT

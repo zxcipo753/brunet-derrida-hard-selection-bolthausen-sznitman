@@ -2552,95 +2552,11 @@ Section~\ref{sec:counter} is different. No numerical tolerance or
 computed choice of subsequence enters the proof.
 
 \section{Formalization}\label{sec:formal}
-The Lean~4 companion formalizes parts of the argument. Its main
-probabilistic implication transfers an assumed limit of marked words
-to a limit of ancestral equalities. Theorems~\ref{thm:integer}--\ref{thm:failure}
+The Lean~4 companion derives the localized count comparison~\eqref{eq:31} for an inherited colour from the compact-test estimates in~\eqref{eq:30} and bounds on both count tails on the same event.
+For finite laws of parent maps it constructs a single uniform sample without replacement, proves the $\binom{k}{2}/N$ sampling bound and derives joint partition convergence assuming convergence of the empirical word-frequency log transforms and the corresponding identities for the limiting marked histories.
+For Gaussian steps with ties broken by child index, it derives the conclusion of Theorem~\ref{thm:failure} assuming the density and strip data for~\eqref{eq:4}, continuity of $\alpha_U$ and the one-gap log limits for a fair colour in both experiments for every bounded base law $\xi_0\ge2$.
+Theorems~\ref{thm:integer}--\ref{thm:failure}
 and Proposition~\ref{prop:triangle} are proved analytically.
-The declaration names use a separate equation numbering.
-For example, \id{equation29} gives the Gamma expression in \eqref{eq:33}.
-
-\paragraph{One sample and all cuts.}
-In \id{physical\_joint\_law} the label set is finite and ordered. At each
-index the input is a nonnegative normalized finite list law on one
-injection into a finite rank set and a sequence of rank maps. The
-same injection is read after successive compositions. Given positive
-tilt and curvature and a fixed list of nonnegative gaps $h$, the
-parameters are $\exp(-\pi^2\theta^2\kappa''(\theta)h)$.
-The hypothesis \id{words} requires convergence of the probability of
-\emph{every complete joint word}, for every fixed nonempty alphabet,
-to its probability in the marked singleton-start histories defined
-by the insertion rule. The conclusion holds for every event of the
-array of pairwise equalities. The proof sums word probabilities and
-uses the collision bound $d\binom{k}{2}/m_1$ on each side.
-
-This hypothesis contains the model-dependent convergence. For example,
-given the partitions $\pi_j$ at the cuts, the probability of a proposed
-word $y$ is
-\[
- m_1^{-\sum_j|\pi_j|}\prod_j
-    \one_{\{\pi_j\ \mathrm{refines}\ \ker y_j\}},
-\]
-by independent painting of distinct ancestors. Thus joint partition
-convergence would itself give the word probabilities. The formal
-input specifies neither uniform sampling from a selected population
-nor its branching and deletion law. The derivation of the word limit
-in Section~\ref{sec:genealogy}, including moving or coincident cuts
-and the fractional Brownian observation, remains analytic.
-
-\paragraph{Deterministic and scalar calculations.}
-The companion includes the finite rank cutoff and cap, ancestry
-composition and assignment counts, Brownian deletion inclusions
-under movement bounds, and propagation of signed interval errors.
-The colour comparison assumes estimates on the two unsigned flows.
-There is a minor distinction concerning its inputs. The formal
-premise bounds the proposal discrepancy on every interval. For the
-grid argument in Section~\ref{sub:thresholds} we bound it only in
-$J=(-\infty,C_*]$. For proposals $P_j$ and free means $F_j$ use the
-auxiliary set function
-\[
-  \widetilde P_j(S)=F_j(S)+P_j(S\cap J)-F_j(S\cap J).
-\]
-This gives the required bound on every interval and agrees with $P_j$
-on the tested intersections. The extension above is supplied in the text. The stochastic
-estimates leading to \eqref{eq:30} and \eqref{eq:31}
-are also outside the formalization.
-
-For a fixed shift, \id{shifted\_eigenvalue} obtains the coefficient
-in \eqref{eq:21} assuming the residual log error $e(D)$ satisfies
-$D^3 e(D)\to0$. The companion also proves the parameter derivative,
-finite-colour algebra and the identity
-\[
- \int_0^\infty (e^{-rZ}-A e^{-rAZ})(k\log r+c)\,dr
-       =\frac{k}{Z}\log A \qquad (A,Z>0).
-\]
-This is \id{common\_drift}. Its specialization \id{equation27} uses
-$k=\alpha Z$ and $c=\alpha Z(R-c_0)-Q$. Both evaluate the integral
-\emph{after} extension to the positive half-line. The finite-cutoff
-error, stopping and conditional limit \eqref{eq:32} are analytic.
-
-\paragraph{Finite transitions and short windows.}
-Lean proves the scalar integral left by the Poisson calculation, the
-Gamma expression \eqref{eq:33} for a specified partition, normalization
-and coarsening for the finite insertion histories, the sum over
-two-stage refinements and the merger rates. The stable random
-variables, Poisson factorial moment argument and identification with
-the continuous-time chain are supplied in the text.
-For Section~\ref{sec:windows}, \id{mesh\_thresholds} assumes convergence
-of two arrays of scalar moments to the exact fixed-gap targets.
-It selects thresholds for the powers through $M+2$, two specified
-pairs and $\log N\ge M^2$. The result \id{diagonal\_moments} transfers
-eventual $M^{-4}$ accuracy along a supplied sequence to the scaled
-moment limits. A separate inequality bounds an averaged conditional
-discrepancy in terms of a given array error. Uniformity in the starting
-cut and rounding, the full array approximation, the choice of the
-largest admissible $M(N)$ and the expected-measure and mesh limits
-\eqref{eq:intensity}--\eqref{eq:mesh} remain analytic.
-
-In particular the companion does not establish the killed-walk
-bounds, preparation or localization, the wave and its periodic
-correction, the offspring moment extension, the change of potential,
-or the fixed-law counterexample. The finite computations in
-Section~\ref{sec:examples} are separate from the formal proofs.
 
 \section*{Author contributions and use of AI}
 This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, Lean 4 formalization, computational verification, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
