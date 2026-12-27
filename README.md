@@ -4,9 +4,7 @@ Qian Peng and Peiwei Wu
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](brunet-derrida-v220-deep-lean4-l119.tar.xz) · [Citation](CITATION.cff) · [License](LICENSE) · [Checksums](SHA256SUMS.txt)
 
-[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25663444) · [Reference manuscript, v2.1.0](https://doi.org/10.5281/zenodo.25668988)
-
-**Version 2.2.0** adds 25 Lean modules and 149 public theorems. Only Section 13 of the manuscript has changed. It describes which parts of the argument Lean proves and which hypotheses come from the analytic proofs.
+[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25663444) · [Published manuscript and Lean companion](https://doi.org/10.5281/zenodo.25671824)
 
 Starting with $N$ particles at a common point, we follow one ordered uniform sample without replacement through finitely many ancestral cuts. Put $L=\log N$, $D=L+3\log L$ and $n_0=\lceil 2D^2\rceil$. The oldest cut may be $n_0$.
 
@@ -15,15 +13,17 @@ Starting with $N$ particles at a common point, we follow one ordered uniform sam
 | Branching random walk with independent Galton–Watson families and selection of the rightmost $N$ children | $L^3/(\pi^2\theta^2\kappa''(\theta))$ |
 | Standard Brownian motion with rate-one binary splits and leftmost deletion at each split | $L^3/(2\pi^2)$ |
 
-**Theorems A and B.** The walk has mean family size $m=\mathbb E\xi>1$ and $\mathbb E\xi^p<\infty$ for some $p>1$. Displacements are iid and independent of the counts. The function $\kappa(u)=\log(m\,\mathbb E e^{uX})$ is finite near the positive critical tilt $\theta$, with $\theta\kappa'(\theta)=\kappa(\theta)$ and $\kappa''(\theta)>0$. The law may be singular or lattice. Use fresh independent continuous tie keys and resample a generation on shortage. Off all affine lattices, any nonanticipating tie rule independent of the test marks suffices. The Brownian result allows real deterministic terminal times and cuts.
+**Theorems A and B.** The walk has mean family size $m=\mathbb E\xi>1$ and $\mathbb E\xi^p<\infty$ for some $p>1$. Displacements are iid and independent of the counts. The function $\kappa(u)=\log(m\,\mathbb E e^{uX})$ is finite near the positive critical tilt $\theta$, with $\theta\kappa'(\theta)=\kappa(\theta)$ and $\kappa''(\theta)>0$. The law may be singular or lattice. Use fresh iid continuous tie keys and resample a generation on shortage. Off all affine lattices, any nonanticipating tie rule independent of the test marks suffices. The Brownian result allows real deterministic terminal times and cuts.
 
 **Theorem C.** One fixed offspring law with $\xi\ge2$ and $\mathbb E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ gives two different subsequential pair merger probabilities at age $\lfloor L^3\rfloor$ even with standard Gaussian steps. Thus a bare $L\log L$ hypothesis is insufficient. The case of a finite logarithmic second moment remains open here.
+
+**Theorem D.** Fix a nonnegative function $g(n)=o((\log n)^2)$. There exists one count law with the moment properties of Theorem C and $\mathbb E[\xi g(\xi)]<\infty$ such that every finite speed $c\ge 2\pi^2\log\mathbb E\xi$ occurs along a subsequence for standard Gaussian steps. For each speed the same subsequence works for all fixed sample sizes and all finite lists of deterministic cuts as in Theorem A. The law may depend on $g$. Section 9 also gives a necessary lower bound for convex moment conditions guaranteeing convergence. These extensions are analytic and are outside the Lean and Python checks.
 
 ## Reading the proof
 
 - Sections 1–6 derive the rate from the principal eigenfunction. Proposition 1 treats a scale-dependent law that adds rare large families.
 - Sections 7–8 pass from inherited colours to one joint ancestral sample. The count comparison (31) requires inheritance without reassignment from $r$ to $t$ and $(t-r)/D^2\to\infty$.
-- Sections 9–10 construct the fixed-law counterexample and examine genealogy-dependent tie rules on a lattice.
+- Sections 9–10 construct the fixed-law counterexamples, vary the subsequential speed and examine genealogy-dependent tie rules on a lattice.
 - Sections 11–13 give the short-window consequences, examples, finite checks and formalization scope.
 
 ## What the Lean 4 companion proves
@@ -61,11 +61,11 @@ Here $x$ is any sum of two elements of $\{0,1,1/2,1/3,\ldots\}$. With $a_0=2\log
 | `bsGenerator`, `bs_holding`, `bs_transition`, `bs_no_other` | The full Bolthausen–Sznitman generator on finite partitions. With $b\ge1$ blocks the diagonal is $-(b-1)$. Each specified merger has rate (R) and every other off-diagonal entry is zero. |
 | `compact_spine_gap` | Under the critical walk and nonlattice hypotheses, $\mathbb E\cos(tW_0-c)$ is uniformly below one on each compact set of frequency and phase pairs $(t,c)$ avoiding $t=0$. The gap may depend on the set. |
 | `renewal_potential` | Let $A$ and $R$ average over the original and tilted steps of the critical walk. For continuous $h$ taking values in $[0,1]$ and $F(s)=e^sh(s)$, the finite renewal identity is $\sum_{j=0}^{n-1}R^j(RF-F)(s)=e^s[m^n A^n h(s)-h(s)]$. |
-| `forest_sampling_bound`, `physical_joint_law` | For finite parent-map laws and $k\le N$ with $N>0$, one sample without replacement serves all cuts. The error from replacing it by independent draws is at most $\binom{k}{2}/N$. Joint convergence as $N\to\infty$ assumes the empirical word-frequency log limits and a target law satisfying both the transform and marked-history moment identities. |
+| `forest_sampling_bound`, `physical_joint_law` | For finite parent-map laws and $k\le N$ with $N>0$, one sample without replacement serves all cuts. For each specified joint word, the error from replacing it by independent draws is at most $\binom{k}{2}/N$. Joint convergence as $N\to\infty$ assumes the empirical word-frequency log limits and a target law satisfying both the transform and marked-history moment identities. |
 
 For an inherited colour, `localized_count_limit` compares its count fraction $C$ and reproductive fraction $p$. Given the compact-test, integrability, positivity and two count-tail hypotheses on the same event $G$, Lean derives $\mathbb E[\mathbf 1_G |C-p|] \to 0$; for measurable process data this is the restricted $L^1$ estimate in (31).
 
-The archive retains the exact v2.1.0 source and its digest in `LEAN_BUNDLE/reference/`. The hypothesis lists in `LEAN_BUNDLE/SCOPE.md` and the exported signatures in `LEAN_BUNDLE/logs/statements.log` refer to that manuscript. The theorem and equation numbers are unchanged.
+The archive retains the exact v2.1.0 source and its digest in `LEAN_BUNDLE/reference/`. The hypothesis lists in `LEAN_BUNDLE/SCOPE.md` and the exported signatures in `LEAN_BUNDLE/logs/statements.log` refer to that manuscript. Theorems A–C, Proposition 1 and the numbered equations keep their original labels.
 
 ## Reproduction
 

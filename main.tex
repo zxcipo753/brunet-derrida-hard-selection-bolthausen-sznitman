@@ -43,23 +43,25 @@ exact-size Brunet--Derrida systems}
 \vspace{-1.1em}
 
 \begin{abstract}
-We study the ancestors of one uniform sample from a population kept at
-size $N$ by selection of the rightmost particles. In discrete time each
-parent has a Galton--Watson family of size $\xi$, with mean $m>1$ and
-$\E\xi^p<\infty$ for some $p>1$. Displacements are independent of the
-counts and of one another. We require only a local exponential moment
-around a nondegenerate interior critical tilt $\theta$, with no restriction
-on the support. From a common start, after $\lceil 2D^2\rceil$ generations,
-the ancestral partitions converge in finite-dimensional distributions
-on the $L^3$ scale to the Bolthausen--Sznitman coalescent with speed
-$\pi^2\theta^2\kappa''(\theta)$, where $L=\log N$, $D=L+3\log L$ and
-$\kappa(u)=\log(m\E e^{uX})$. The corresponding speed for rate-one binary
-branching Brownian motion with leftmost deletion is $2\pi^2$.
-We also construct a single offspring law with $\xi\ge2$ and
-$\E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ for which the pair
-merger probability has two distinct subsequential limits, even with
-Gaussian displacements. Rare large families change the interior
-Dirichlet operator and hence the merger rate.
+In a branching random walk retaining the $N$ rightmost children,
+the genealogy of a fixed uniform sample converges on the $(\log N)^3$
+scale to the Bolthausen--Sznitman coalescent if the walk has an
+interior critical tilt and the family size has a moment of order
+$p>1$. We start from a point and prove finite-dimensional convergence
+with uniform tie breaking and resampling on shortage. Family sizes
+$\xi$ are iid with mean $m>1$, and the iid steps $X$ are independent
+of them. For $\kappa(u)=\log(m\E e^{uX})$ we require a positive
+interior minimizer $\theta$ of $\kappa(u)/u$ with $\kappa''(\theta)>0$.
+The coalescent speed is $\pi^2\theta^2\kappa''(\theta)$ for both lattice
+and nonlattice steps and $2\pi^2$ for rate-one binary Brownian branching with
+leftmost deletion. Ancestral cuts may start at
+$\lceil 2(\log N+3\log\log N)^2\rceil$.
+Without the power moment, even standard Gaussian steps allow multiple
+subsequential speeds. We construct a single offspring law satisfying
+$\E[\xi(\log\xi)^q]<\infty$ for $0\le q<2$ but not for $q=2$.
+For this law every finite speed $c\ge 2\pi^2\log\E\xi$ occurs along a
+subsequence depending only on $c$. Rare large families change the
+principal eigenfunction that determines the speed.
 \end{abstract}
 
 \section*{The sampled genealogy}
@@ -79,7 +81,7 @@ $\xi$ children at $y+X_j$. Family sizes are independent copies of a
 nonnegative integer variable with mean $1<m=\E\xi<\infty$.
 All displacements are independent copies of a real variable $X$,
 independent also of the counts. Retain the $N$ rightmost children,
-using fresh independent continuous keys at ties, independent of
+using fresh iid continuous keys at ties, independent of
 reproduction, ancestry and all auxiliary marks.
 
 If fewer than $N$ children are born, resample the generation until
@@ -195,6 +197,30 @@ whether $\E[\xi(\log^+\xi)^2]<\infty$ suffices. This logarithmic second
 moment is distinct from the ordinary second moment, which already falls
 within Theorem~\ref{thm:integer}.
 
+The two limits can be embedded in a continuum of sampling laws.
+Even a prescribed moment just below the logarithmic second moment
+cannot by itself restore convergence.
+
+\begin{theorem}[Subsequential speeds]\label{thm:speeds}
+Let $g_*:\{2,3,\ldots\}\to[0,\infty)$ satisfy
+$g_*(n)=o((\log n)^2)$. With standard Gaussian displacements there
+is a single law of $\xi\ge2$ with
+\[
+ \E[\xi g_*(\xi)]<\infty,\qquad
+ \E[\xi(\log\xi)^q]<\infty\quad(0\le q<2),\qquad
+ \E[\xi(\log\xi)^2]=\infty
+\]
+such that for every finite $c\ge 2\pi^2\log\E\xi$ there is a
+subsequence of population sizes along which the joint partition
+conclusion of Theorem~\ref{thm:integer} holds with speed $c$.
+The subsequence depends on $c$ alone once the law is fixed.
+\end{theorem}
+
+We do not exclude other subsequential limits. The construction first
+varies the size and frequency of the rare families to vary the
+eigenfunction. Only then do we choose the population sizes, so no
+estimate uniform over these perturbations is needed.
+
 \subsection*{Selection, absorption and ancestry}
 Brunet, Derrida, Mueller and Munier \cite{BDMM06,BDMM07} predicted
 a cubic logarithmic time scale for genealogies in a class of noisy
@@ -203,7 +229,7 @@ travelling waves. Their prediction also specifies the coefficient
 $\theta^3c''(\theta)=\theta^2\kappa''(\theta)$, so the predicted pair time scale
 is exactly $L^3/\alpha$. Their solvable exponential model has a
 logarithmic scale. The two selection rules considered here appear
-in Berestycki's formulation \cite[Section~9.1.1, Conjecture~86]{JB}.
+in Berestycki's formulation \cite[Sections~9.1.1 and~9.1.3, Conjecture~86]{JB}.
 
 Berestycki, Berestycki and Schweinsberg
 \cite[Theorem~3]{BBS} obtained Bolthausen--Sznitman genealogies for
@@ -311,7 +337,8 @@ the common term and identifies the joint sample law.
 We carry a second, scale-dependent reproduction law through this
 argument. Its rare families change the interior operator.
 Section~\ref{sec:counter} uses that change at separated scales to
-construct a single fixed law. Sections~\ref{sec:ties}--\ref{sec:examples}
+construct a single fixed law and then to realize the speeds of
+Theorem~\ref{thm:speeds}. Sections~\ref{sec:ties}--\ref{sec:examples}
 examine ties, short windows and examples. Section~\ref{sec:formal}
 describes the formalized parts of the argument.
 
@@ -598,7 +625,7 @@ $g_\ell$, zero off the interval, with
 Its derivative in $\ell$ on the common interior is bounded, and
 $g_0=D\phi(x/D)+O_A(1)$ on $[0,H]$, extending $\phi$ by zero here.
 The kernel inequality in \eqref{eq:8} is on the strip.
-All constants in \eqref{eq:8} are independent of fixed $A$ for sufficiently large
+The comparison and inequality constants in \eqref{eq:8} are independent of fixed $A$ for sufficiently large
 $D$ depending on $A$.
 
 In I use $k=\pi/(H-\ell+2C_0)$ and $\Psi(z)=\log\E e^{zW}$
@@ -1344,7 +1371,7 @@ Define
  \mathcal P_n(\lambda)=\prod_j(1-H_{\lambda_{c(j)}}(x_j)),\qquad
  S_n=\sum_i\lambda_i Z_n^i .
 \]
-For a free next generation denote the product by $\mathcal P'$. On the
+For a free next generation denote the product by $\mathcal P'$. For $n\ge n_0$ on the
 upper event we have
 \begin{equation}\label{eq:27}
  \begin{aligned}
@@ -1384,7 +1411,7 @@ derivative over the parameter increment.
 
 \subsection{Selection and stopping}
 For a walk, removal below $B$ changes no factor since $R>B+2$.
-In sums through a stopping time include the entering step from a good
+Here $\ell_t=0$ after preparation. In sums through a stopping time include the entering step from a good
 state, using the unconditional free generation given the present state.
 Charge a discrepancy at the first high deletion only once, by the
 bound on the functional used.
@@ -1594,7 +1621,8 @@ an interval for the starting point. This propagates the interval errors
 with total $O(e^{v(t-s)}D^2D^{-20})$, also for bounded variation tests.
 For walks in I off affine lattices with arbitrary admissible label rules, bound the
 retained measure above and below by the closed and open lower cuts.
-The same recursion gives a sandwich by the two path kernels. No law is
+The same recursion gives a sandwich by the two path kernels
+for nonnegative tests, since every continuation preserves order. No law is
 conditioned on the future recorded sequence.
 
 \paragraph{Regularity of the discrete kernels.}
@@ -1620,7 +1648,9 @@ the split, excluding the split if necessary. This costs $O_{J_0,F}(1/D)$
 by the half-line estimate in Section~\ref{sub:interval}, independently of the first
 block. Ignore suppression in bounding this probability.
 
-For fixed $\sigma$, the first-block probability of the resulting
+In particular the reverse estimate concerns only the increments
+after the split, even if the interval of admissible positions is a
+singleton. For fixed $\sigma$, the first-block probability of the resulting
 interval changes by at most
 \[
  \frac{C_{\sigma,F}}{D}|z-z'|+o(D^{-1})
@@ -2126,7 +2156,7 @@ any discrepancy at finitely many brackets tends to zero. This proves
 the assertion also for repeated limiting ages and the oldest cut.
 \end{proof}
 
-\section{One fixed family law with two clocks}\label{sec:counter}
+\section{Subsequential clocks for a fixed family law}\label{sec:counter}
 
 \begin{proof}[Proof of Theorem~\ref{thm:failure}]
 The law of Proposition~\ref{prop:triangle} changes with $N$. To obtain one law,
@@ -2207,6 +2237,149 @@ $P_U(2\log m_\infty)$ and along $M_i$ to $P_0(2\log m_\infty)$.
 Their strict separation follows from \eqref{eq:4}. The fixed law has a positive
 interior critical tilt $\sqrt{2\log m_\infty}$, and no extinction or
 displacement irregularity. \end{proof}
+
+\subsection{Varying the rate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:speeds}]
+We first record how far the potential in Proposition~\ref{prop:triangle}
+can be varied. Take a smooth nonnegative $w$ supported on
+$[b,b']\subset(0,1)$ and positive inside, with arbitrary fixed integral
+$\gamma>0$. Use \eqref{eq:1} with
+$m_D=m_0/(1-\gamma D^{-2})$. The mean added count is
+$m_D\gamma D^{-2}$, so the total mean is still $m_D$.
+The conclusion of the proposition holds with this $U(y)=\int_{-\infty}^y w(u)\,du$.
+
+Here are the changes in the estimates. Rounding in \eqref{eq:5}
+costs a relative $O(De^{-(1-b')D})$ in the batch size.
+The removed fraction is still the integral of $w$ over the removed
+parameters divided by $D^2$, so \eqref{eq:5}--\eqref{eq:6} and the
+inner comparison hold with constants depending on $w$. The crude
+second moment in Section~\ref{sub:concentration} and \sect{prep}
+is now $O(1+e^{(1-b)D})$, still $o(N)$. To retain exponential
+concentration of the unrestricted outputs, choose $0<\eta<b/8$.
+In the return argument use hot and cold thresholds $4\eta D$ and
+$2\eta D$, with the smooth cutoff changing between them.
+The clipped second moment factor through $4\eta D$ is now
+$O(e^{-(b-4\eta)D})$. Estimate the mean change on
+$[\eta D,5\eta D]$ by centring and above it by the tilted tail.
+Returns below $\eta D$ cross a gap of at least $\eta D$.
+Thus \eqref{eq:14} holds through $\eta D/2$ in place of $D/8$,
+with $e^{-c\eta D/\sqrt{1+j}}$ in the return bound. Beyond this range both $L^3e^{-x}$ and $q_R(x)$
+are exponentially small, and the total tilted mass is bounded on
+the localization event.
+
+The inner variance estimate \eqref{eq:13} uses only the cutoff and
+bounded mean. The ordinary wave is unchanged. In \eqref{eq:23}
+the integral already includes the full density $w$ of the added
+mean divided by $m_D/D^2$. Use a compact neighbourhood of $[b,b']$
+inside $(0,1)$ in \eqref{eq:24}. Off it the same two exponential
+bounds apply, and at the top the added mean fraction is
+$\gamma D^{-2}$. The Dirichlet and heat estimates require only a
+fixed smooth bounded potential and a positive spectral gap.
+Thus the coefficient in \eqref{eq:25} is still \eqref{eq:4}, and
+the transition and sampling argument applies without change.
+
+Fix $a>0$. For $n\ge3$ let $w_n$ be a smooth probability density
+supported on $[1/n,2/n]$ and positive inside, and let $U_n$ be its
+integral from the left. At fixed $n$ the rate for $\lambda U_n$
+is continuous in $\lambda\ge0$ by shooting and starts at $\pi^2a$.
+In fact
+\[
+                  \lim_{\lambda\to\infty}\alpha_{\lambda U_n}(a)
+                            =a\pi^2 n^3 .
+\]
+To see this, normalize the positive ground state $f_\lambda$ in $L^2$
+and write $E_\lambda$ for its eigenvalue. Testing with the first
+sine on $(0,1/n)$ extended by zero gives
+\[
+ E_\lambda=\tfrac a2\|f_\lambda'\|_2^2+
+ \lambda\int_0^1 U_n f_\lambda^2\le \tfrac a2\pi^2 n^2 .
+\]
+Along any sequence tending to infinity a subsequence converges
+weakly in $H^1_0(0,1)$ and strongly in $L^2$ to a nonnegative unit
+vector vanishing beyond $1/n$, since $U_n$ is strictly positive there.
+Its restriction belongs to $H^1_0(0,1/n)$ by continuity.
+Poincar\'e and lower semicontinuity force equality in the limiting
+energy bound. Hence $E_\lambda\to a\pi^2n^2/2$ and the unique
+limit on $(0,1/n)$ is $\sqrt{2n}\sin(n\pi y)$. To recover the
+boundary derivative, use the exact formula on this interval
+\[
+ f_\lambda(y)=f_\lambda'(0)\,\frac{\sin(k_\lambda y)}{k_\lambda},
+ \qquad k_\lambda=\sqrt{2E_\lambda/a}.
+\]
+The $L^2$ limit gives $f_\lambda'(0)\to\sqrt{2n}\,n\pi$.
+By the scale-invariant middle expression of \eqref{eq:4}, the rate
+is $a f_\lambda'(0)^2/2$, as claimed.
+In particular the profiles $\lambda w_n$ with
+positive rational $\lambda$ give a dense set of rates in
+$[\pi^2a,\infty)$ for \emph{every} $a>0$, without having to know
+the final mean in advance.
+
+\emph{One law for all the rates.}
+List these countably many profiles as $v_j$ with each occurring
+infinitely often. Include also the density of \sect{strip} infinitely
+often. Write $\gamma_j=\int v_j$ and $V_j^*(y)=\int_{-\infty}^y v_j(u)\,du$.
+As in \eqref{eq:34}, start with two children and add independent
+batches $K_j$ at increasing sizes $N_j$, using profile $v_j$ and
+the previous bounded law as base. Set $D_j=D(N_j)$,
+$m_j=m_{j-1}/(1-\gamma_j/D_j^2)$ and $a_j=2\log m_j$.
+
+At stage $j$ require total variation error below $2^{-j}$ from the
+coalescent of speed $\alpha_{V_j^*}(a_{j-1})$ for all $k,d\le j$,
+all integer terminal times with
+$1/j\le(\tau_N-n_0)/L^3\le j$, and all $d$ integer cuts in the
+allowed range, comparing at their actual scaled ages. For fixed
+$j$ this follows as $N\to\infty$ from the extended proposition. A violating sequence has a subsequence with convergent horizon and
+ages, and the limiting coalescent is stochastically continuous on
+a finite state space. Also impose
+\[
+ \Pr(K_j>0)\sum_{i<j} N_i
+ \big(n_0(N_i)+\lceil i(\log N_i)^3\rceil\big)<2^{-j}.
+\]
+The probability decays exponentially in $D_j$ for the fixed profile.
+
+Finally take $D_j\ge2^{j+4}$ so large that $\gamma_j D_j^{-1/j}\le2^{-j}$
+and require every positive value of $K_j$ to exceed the maximum
+possible preceding sum $2+\sum_{i<j}K_i$ and to satisfy
+\[
+ \sup_{K_j\le r\le 2K_j,\ r\in\mathbb N}g_*(r)
+       \le 2^{-j} D_j^2/(1+\gamma_j).
+\]
+Indeed the least positive batch grows exponentially at each fixed
+stage and $\log(2K_j)\le 2D_j$ on that event.
+The means converge to a finite $m_\infty$ since
+$\sum \gamma_j/D_j^2<\infty$. Thus $\xi=2+\sum K_j$ is finite almost
+surely. On the event that $j$ is the last positive batch,
+$K_j\le\xi\le 2K_j$. Using $\E K_j=m_j\gamma_j/D_j^2$, its contribution
+to $\E[\xi g_*(\xi)]$ is at most $2m_j2^{-j}$, and that to the
+$q$th logarithmic moment is $O_q(\gamma_j D_j^{q-2})$, summable for
+each fixed $q<2$, $q\ge0$. The event of no batches costs a finite
+constant. The repeated original profile forces divergence at $q=2$
+by the lower bound in the proof of Theorem~\ref{thm:failure}.
+
+The coupling in that proof protects the entire stage-$i$ horizon
+with error at most $2^{-i}$. Along occurrences of any fixed profile
+the speeds converge to its rate at $a_\infty=2\log m_\infty$ by
+continuity. Given $c\ge\pi^2 a_\infty$, choose profiles with rates
+at $a_\infty$ within $1/r$ of $c$, $r=1,2,\ldots$. For each choose
+a successively later occurrence whose stage rate is within a further
+$1/r$. These stages eventually cover every fixed sample size, number
+of cuts and positive limiting horizon. Continuity in the speed and
+ages gives the asserted joint laws.
+\end{proof}
+
+Theorem~\ref{thm:speeds} still holds if $g_*$ is nondecreasing and only
+$\liminf_{n\to\infty}g_*(n)/(\log n)^2=0$. Indeed at stage $j$
+take arbitrarily large integers $m$ for which this ratio is below
+$2^{-j-2}/(1+\gamma_j)$, and take $N_j$ largest with $D_j\le\log m$.
+The mesh of $D(N)$ tends to zero, so $D_j\sim\log m$ and
+$2K_j\le 2e^{D_j}/D_j\le m$. Monotonicity gives the required supremum
+bound, and all other stage conditions hold for sufficiently large $m$.
+Thus if finiteness of $\E\Phi(\xi)$ for a finite increasing convex
+$\Phi$ with $\Phi(0)=0$ guarantees even convergence of the Gaussian
+pair probability at cubic age one for all finite-mean laws on $\{2,3,\ldots\}$, then necessarily
+$\Phi(n)\ge c_0' n(\log n)^2$ eventually for some $c_0'>0$.
+Apply the preceding observation to $g_*(n)=\Phi(n)/n$.
 
 \section{Why label rules need care on a lattice}\label{sec:ties}
 
@@ -2526,9 +2699,10 @@ account for visits to the upper edge.
 
 \subsection{Scope of the finite checks}
 Using integer and rational arithmetic, \texttt{verify.py} checks the rates
-and restriction recursion in \eqref{eq:rate} through 64 blocks and the
-assignment counts for all compositions of 41,616 pairs of four-rank
-binary parent maps. Through seven labels it checks normalization of
+in \eqref{eq:rate} through 64 blocks and the restriction recursion
+from $b+1$ to $b$ for $2\le b\le63$. It enumerates 41,616 ordered
+pairs of four-rank binary parent maps and checks all assignments
+for each of the 256 distinct compositions. Through seven labels it checks normalization of
 \eqref{eq:33} at three parameters, a two-step composition and the
 derivative at the identity. Further tests cover the moments in
 \sect{windows} at six rational parameters, both ceiling translations
@@ -2551,7 +2725,12 @@ the deterministic two-child base. The limiting mean in
 Section~\ref{sec:counter} is different. No numerical tolerance or
 computed choice of subsequence enters the proof.
 
+\clearpage
 \section{Formalization}\label{sec:formal}
+Across its 489 theorems and 285 definitions, the archived Lean~4
+companion records only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} as axiom dependencies.
+
 The Lean~4 theorem \texttt{pure\_log\_law} gives an unconditional construction
 of an offspring law with $\xi\ge2$ satisfying $\E[\xi(\log\xi)^r]<\infty$
 for every $0\le r<2$ and $\E[\xi(\log\xi)^2]=\infty$.
@@ -2563,7 +2742,19 @@ all reorderings of children that preserve parentage. It assumes a batch
 parameter density on $[4/5,9/10]$, the corresponding strip data
 for~\eqref{eq:4}, continuity of $\alpha_U$ for $a>0$ and, for each
 bounded base law $\xi_0\ge2$, the fair-colour log limits on a countable
-grid in both experiments.
+grid in both experiments. Specifically, for the terminal fraction $X_N$
+descended from independent fair red marks at $n_0$, the input is
+\[
+ \lim_{N\to\infty}\E\log(1+xX_N)
+   =\beta^{-1}\log\big((1+(1+x)^\beta)/2\big)
+\]
+for $x$ a sum of two elements of $\{0,1,1/2,1/3,\ldots\}$ at age
+$\lfloor L^3\rfloor$. Here $\beta$ is the exponential of minus the
+respective rate for the base mean. Analytically this follows from
+\eqref{eq:32} with $z=(1+x,1)$, the marking variance estimate in
+\sect{genealogy} and the terminal substitution~\eqref{eq:31}.
+The two constructions need not give the same witness.
+Theorem~\ref{thm:speeds} is entirely analytic.
 
 For finite samples Lean verifies the full Bolthausen--Sznitman partition
 generator with rates~\eqref{eq:rate} and diagonal $-(b-1)$ for $b\ge1$.
@@ -2572,20 +2763,24 @@ For the walk it proves a finite renewal identity for the source in
 strictly below one uniformly on compact sets of $(t,c)$ with $t\ne0$.
 
 For an inherited colour write $C$ and $p$ for its count and reproductive fractions.
-Given the compact-test, integrability, positivity and two count-tail hypotheses on the same event $G$, Lean derives $\mathbb E[\mathbf 1_G |C-p|] \to 0$; for measurable process data this is the restricted $L^1$ estimate in (31).
-For finite laws of parent maps, Lean proves the $\binom{k}{2}/N$ error
-bound for one uniform sample without replacement across all cuts.
+Given the compact-test, integrability, positivity and two count-tail
+hypotheses on the same event $G$, Lean derives
+$\E[\one_G |C-p|]\to0$. For measurable process data this gives the
+restricted $L^1$ estimate in \eqref{eq:31}.
+For normalized finite laws of parent maps and $1\le k\le N$, Lean
+bounds the error in each specified joint word probability by
+$\binom{k}{2}/N$ when independent draws replace a single uniform
+sample without replacement across all cuts.
 It derives joint convergence given the empirical log limits and the
 transform and moment identities for the limiting marked histories.
 
-The partial formalization has 78 modules and 489 public theorems.
-The checked export covers 56,504 declarations including dependencies.
 Weak convergence of the selected systems and the required
 infinite-population limits remain analytic.
 
 \section*{Author contributions and use of AI}
-This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, Lean 4 formalization, computational verification, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \small
@@ -2601,7 +2796,7 @@ branching-selection particle systems on the line}.
 J.~Berestycki.
 \href{https://www.stats.ox.ac.uk/~berestyc/Articles/EBP18_v2.pdf}{Topics
 on branching Brownian motion}.
-EBP XVIII lecture notes, 2014, Section~9.1.1.
+EBP XVIII lecture notes, 2014, Sections~9.1.1 and~9.1.3.
 
 \bibitem{BBS}
 J.~Berestycki, N.~Berestycki and J.~Schweinsberg.
