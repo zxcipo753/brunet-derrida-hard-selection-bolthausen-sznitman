@@ -5,8 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
 \usepackage{xcolor}
-\definecolor{ink}{RGB}{16,69,93}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+\usepackage[hidelinks,
   pdfauthor={Qian Peng and Peiwei Wu},
   pdftitle={The Bolthausen--Sznitman coalescent in exact-size Brunet--Derrida systems},
   bookmarksnumbered=true]{hyperref}
@@ -2727,7 +2726,8 @@ computed choice of subsequence enters the proof.
 
 \clearpage
 \section{Formalization}\label{sec:formal}
-Across its 489 theorems and 285 definitions, the archived Lean~4
+This is a partial formalization (Stage~1).
+Across its 568 theorems and 343 definitions or abbreviations, the Lean~4
 companion records only \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound} as axiom dependencies.
 
@@ -2754,7 +2754,28 @@ respective rate for the base mean. Analytically this follows from
 \eqref{eq:32} with $z=(1+x,1)$, the marking variance estimate in
 \sect{genealogy} and the terminal substitution~\eqref{eq:31}.
 The two constructions need not give the same witness.
-Theorem~\ref{thm:speeds} is entirely analytic.
+
+For Theorem~\ref{thm:speeds}, \texttt{theoremD\_moments} proves the
+prescribed moment bounds unconditionally. The theorem
+\texttt{theoremD\_boundary} additionally assumes a supported probability
+profile on $[1/n,2/n]$ for each $n\ge3$, spectral wall data
+(continuity, the ordinary rate at zero, the limiting frequency and mass,
+and the sine and boundary derivative formulas), and the joint
+Gaussian partition limit for each bounded base law on counts at least
+two and each fixed profile and positive intensity in \sect{counter}.
+Under these assumptions one law works for every finite speed in the
+stated range. For each speed one subsequence works for all the integer
+observations of Theorem~\ref{thm:integer} and all permutations of
+the children preserving parentage. The pair cluster set also contains
+the endpoint one. No infinite-speed joint law is asserted.
+
+For nondecreasing convex $\Phi$ on $[0,\infty)$ with $\Phi(0)=0$,
+\texttt{convex\_moment\_boundary} proves unconditionally that a law
+on the logarithmic boundary above can have finite $\E\Phi(\xi)$
+exactly when no eventual positive lower bound of order $n(\log n)^2$
+holds. The convergence implication \texttt{convex\_necessity} uses
+the additional profile, spectral and joint-limit inputs. Sufficiency
+of the logarithmic second moment remains open here.
 
 For finite samples Lean verifies the full Bolthausen--Sznitman partition
 generator with rates~\eqref{eq:rate} and diagonal $-(b-1)$ for $b\ge1$.
@@ -2766,7 +2787,8 @@ For an inherited colour write $C$ and $p$ for its count and reproductive fractio
 Given the compact-test, integrability, positivity and two count-tail
 hypotheses on the same event $G$, Lean derives
 $\E[\one_G |C-p|]\to0$. For measurable process data this gives the
-restricted $L^1$ estimate in \eqref{eq:31}.
+restricted $L^1$ estimate in \eqref{eq:31}. The lag and the
+probability of $G$ must be justified in the application.
 For normalized finite laws of parent maps and $1\le k\le N$, Lean
 bounds the error in each specified joint word probability by
 $\binom{k}{2}/N$ when independent draws replace a single uniform

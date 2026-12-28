@@ -2,9 +2,11 @@
 
 Qian Peng and Peiwei Wu
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](brunet-derrida-v220-deep-lean4-l119.tar.xz) · [Citation](CITATION.cff) · [License](LICENSE) · [Checksums](SHA256SUMS.txt)
+Sole corresponding author: Qian Peng <qianpeng@student.unimelb.edu.au>
 
-[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25663444) · [Published manuscript and Lean companion](https://doi.org/10.5281/zenodo.25671824)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman/releases/download/v2.4.0/brunet-derrida-lean4-2.4.0.tar.xz) · [Citation](CITATION.cff) · [License](LICENSE) · [Source checksums](SHA256SUMS.txt)
+
+[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25663444)
 
 Starting with $N$ particles at a common point, we follow one ordered uniform sample without replacement through finitely many ancestral cuts. Put $L=\log N$, $D=L+3\log L$ and $n_0=\lceil 2D^2\rceil$. The oldest cut may be $n_0$.
 
@@ -17,7 +19,7 @@ Starting with $N$ particles at a common point, we follow one ordered uniform sam
 
 **Theorem C.** One fixed offspring law with $\xi\ge2$ and $\mathbb E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ gives two different subsequential pair merger probabilities at age $\lfloor L^3\rfloor$ even with standard Gaussian steps. Thus a bare $L\log L$ hypothesis is insufficient. The case of a finite logarithmic second moment remains open here.
 
-**Theorem D.** Fix a nonnegative function $g(n)=o((\log n)^2)$. There exists one count law with the moment properties of Theorem C and $\mathbb E[\xi g(\xi)]<\infty$ such that every finite speed $c\ge 2\pi^2\log\mathbb E\xi$ occurs along a subsequence for standard Gaussian steps. For each speed the same subsequence works for all fixed sample sizes and all finite lists of deterministic cuts as in Theorem A. The law may depend on $g$. Section 9 also gives a necessary lower bound for convex moment conditions guaranteeing convergence. These extensions are analytic and are outside the Lean and Python checks.
+**Theorem D.** Fix a nonnegative function $g(n)=o((\log n)^2)$. There exists one count law with the moment properties of Theorem C and $\mathbb E[\xi g(\xi)]<\infty$ such that every finite speed $c\ge 2\pi^2\log\mathbb E\xi$ occurs along a subsequence for standard Gaussian steps. For each speed the same subsequence works for all fixed sample sizes and all finite lists of deterministic cuts as in Theorem A. The law may depend on $g$. Section 9 also gives a necessary lower bound for convex moment conditions guaranteeing convergence. The stochastic estimates remain analytic.
 
 ## Reading the proof
 
@@ -28,7 +30,7 @@ Starting with $N$ particles at a common point, we follow one ordered uniform sam
 
 ## What the Lean 4 companion proves
 
-The formalization is partial (`paper_complete: false`). The 78 modules, including the import root, contain 489 public theorems. The recorded kernel checks cover 56,504 declarations including dependencies. Weak convergence of the selected systems and the infinite-population limits used in Theorems A–C and Proposition 1 remain analytic.
+The Stage-1 formalization is partial. The 97 modules, including the import root, contain 568 public theorems and 343 definitions or abbreviations. Weak convergence of the selected systems and the infinite-population limits used in Theorems A–D and Proposition 1 remain analytic.
 
 ### The moment boundary and Theorem C
 
@@ -65,15 +67,21 @@ Here $x$ is any sum of two elements of $\{0,1,1/2,1/3,\ldots\}$. With $a_0=2\log
 
 For an inherited colour, `localized_count_limit` compares its count fraction $C$ and reproductive fraction $p$. Given the compact-test, integrability, positivity and two count-tail hypotheses on the same event $G$, Lean derives $\mathbb E[\mathbf 1_G |C-p|] \to 0$; for measurable process data this is the restricted $L^1$ estimate in (31).
 
-The archive retains the exact v2.1.0 source and its digest in `LEAN_BUNDLE/reference/`. The hypothesis lists in `LEAN_BUNDLE/SCOPE.md` and the exported signatures in `LEAN_BUNDLE/logs/statements.log` refer to that manuscript. Theorems A–C, Proposition 1 and the numbered equations keep their original labels.
+### Prescribed moments and Theorem D
+
+`theoremD_moments` establishes the moment construction. `convex_moment_boundary` characterizes when the logarithmic boundary is compatible with a finite convex moment. Neither result requires convergence.
+
+`theoremD_boundary` assumes supported profiles, spectral wall data and the changing-row Gaussian joint limits for every bounded base on counts at least two at each fixed profile and positive intensity. It derives one law for all finite speeds in the stated range and one subsequence per speed for all integer-cut tests and child orders preserving parentage. The pair probability can also approach one. `convex_necessity` uses the same analytic inputs and a universal pair-convergence guarantee to deduce the lower bound. Sufficiency remains open.
+
+See `LEAN_BUNDLE/SCOPE.md` for the hypotheses and `LEAN_BUNDLE/reference/main.tex` for the exact source. The clocks for the selected processes still require the analytic estimates.
 
 ## Reproduction
 
-Check the downloaded files before rebuilding. Run the following in the package directory with Python 3.8 or newer, assertions enabled, and Tectonic.
+Check the downloaded sources before rebuilding. For a full release also run `shasum -a 256 -c RELEASE-SHA256SUMS.txt` in the directory containing the published PDF and companion. Run the following in the package directory with Python 3.8 or newer, assertions enabled, and Tectonic.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 verify.py
+OMP_NUM_THREADS=1 python3 -IB verify.py
 tectonic main.tex
 ~~~
 
@@ -82,8 +90,12 @@ The bibliography is embedded. The Python companion uses only the standard librar
 To check the companion in a fresh directory, place the archive there and run
 
 ~~~sh
-tar -xJf brunet-derrida-v220-deep-lean4-l119.tar.xz
-(cd LEAN_BUNDLE && python3 -B check_bundle.py)
+tar -xJf brunet-derrida-lean4-2.4.0.tar.xz
+(cd LEAN_BUNDLE && python3 -IB check_bundle.py)
 ~~~
 
 This file check verifies the internal hashes, the decompressed export and the recorded verification data. It starts no proof checker. `LEAN_BUNDLE/verification.json` records the four remote checks, including the Nanoda replay. `LEAN_BUNDLE/README.md` describes the pinned Linux environment.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.

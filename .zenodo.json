@@ -1,0 +1,25 @@
+{
+  "title": "The Bolthausen–Sznitman coalescent in exact-size Brunet–Derrida systems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "2.4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>Manuscript with finite checks and a partial Lean 4 companion (Stage-1, paper_complete: false). Corresponding author Qian Peng, qianpeng@student.unimelb.edu.au. AI assistance from Antigravity and Codex is described in the paper.</p>",
+  "license": "mit-license",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
