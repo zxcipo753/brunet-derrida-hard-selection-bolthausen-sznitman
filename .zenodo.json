@@ -2,7 +2,7 @@
   "title": "The Bolthausen–Sznitman coalescent in exact-size Brunet–Derrida systems",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -22,5 +22,5 @@
       "scheme": "url"
     }
   ],
-  "publication_date": "2026-12-28"
+  "publication_date": "2026-12-26"
 }
