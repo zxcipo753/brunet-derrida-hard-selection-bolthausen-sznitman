@@ -1,5 +1,6 @@
 cff-version: 1.2.0
-version: "2.4.0"
+type: software
+version: "2.5.0"
 message: "Please cite the paper by Qian Peng and Peiwei Wu when using this manuscript or its verification materials."
 title: "The Bolthausen–Sznitman coalescent in exact-size Brunet–Derrida systems"
 authors:

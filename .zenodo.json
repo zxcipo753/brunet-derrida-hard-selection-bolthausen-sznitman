@@ -2,7 +2,7 @@
   "title": "The Bolthausen–Sznitman coalescent in exact-size Brunet–Derrida systems",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -13,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>Manuscript with finite checks and a partial Lean 4 companion (Stage-1, paper_complete: false). Corresponding author Qian Peng, qianpeng@student.unimelb.edu.au. AI assistance from Antigravity and Codex is described in the paper.</p>",
+  "description": "<p>Starting with N particles at a common point, we follow one uniform terminal sample through deterministic ancestral cuts back to the founding generation. For branching random walk with selection of the rightmost N children, the limiting partition process in finite-dimensional distributions is the Bolthausen–Sznitman coalescent on the cubic logarithmic time scale. The speed is π²θ²κ″(θ) at a positive interior critical tilt of positive curvature. A third logarithmic moment of the weighted family size suffices, allowing dependent siblings and empty families. For dependent families the condition can be weakened to a third logarithmic moment of the total critical weight and a tail bound on the displacement-weighted sum. For rate-one binary branching Brownian motion with leftmost deletion the speed is 2π².</p><p>With independent standard Gaussian displacements a single offspring law with every logarithmic moment of order below two under size bias realizes every finite speed at or above the ordinary speed along subsequences. The same law admits a nondegenerate coalescent limit on a time scale strictly between the quadratic and cubic logarithmic scales.</p>",
   "license": "mit-license",
   "related_identifiers": [
     {
@@ -21,5 +21,6 @@
       "relation": "isSupplementedBy",
       "scheme": "url"
     }
-  ]
+  ],
+  "publication_date": "2026-12-28"
 }

@@ -4,33 +4,44 @@ Qian Peng and Peiwei Wu
 
 Sole corresponding author: Qian Peng <qianpeng@student.unimelb.edu.au>
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman/releases/download/v2.4.0/brunet-derrida-lean4-2.4.0.tar.xz) · [Citation](CITATION.cff) · [License](LICENSE) · [Source checksums](SHA256SUMS.txt)
+[Revised manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [License](LICENSE) · [Checksums](SHA256SUMS.txt)
 
-[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25663444)
+**Unreleased source revision.** The external metadata mark this candidate as 2.5.0. The original manuscript date is December 26, 2026. The [included PDF](main.pdf) is the archived edition of [Peng and Wu, Zenodo, 10.5281/zenodo.25701110](https://doi.org/10.5281/zenodo.25701110). It predates the new results. The source requires a fresh build. The [archived Lean 4 companion](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman/releases/download/v2.4.0/brunet-derrida-lean4-2.4.0.tar.xz) refers to that same earlier edition.
 
-Starting with $N$ particles at a common point, we follow one ordered uniform sample without replacement through finitely many ancestral cuts. Put $L=\log N$, $D=L+3\log L$ and $n_0=\lceil 2D^2\rceil$. The oldest cut may be $n_0$.
+[Repository](https://github.com/zxcipo753/brunet-derrida-hard-selection-bolthausen-sznitman) · [All published versions on Zenodo](https://doi.org/10.5281/zenodo.25663444)
+
+Start with $N$ particles at a common point and take one ordered uniform sample of fixed size without replacement. Put $L=\log N$. For deterministic terminal times $\tau_N/L^3\to T\in(0,\infty)$, the joint partition law at any fixed finite list of deterministic cuts with convergent scaled ages tends to that of the Bolthausen–Sznitman coalescent. Cuts may reach time zero.
 
 | Model | Physical time per standard coalescent unit |
 | --- | --- |
-| Branching random walk with independent Galton–Watson families and selection of the rightmost $N$ children | $L^3/(\pi^2\theta^2\kappa''(\theta))$ |
+| Branching random walk retaining the rightmost $N$ children | $L^3/(\pi^2\theta^2\kappa''(\theta))$ |
 | Standard Brownian motion with rate-one binary splits and leftmost deletion at each split | $L^3/(2\pi^2)$ |
 
-**Theorems A and B.** The walk has mean family size $m=\mathbb E\xi>1$ and $\mathbb E\xi^p<\infty$ for some $p>1$. Displacements are iid and independent of the counts. The function $\kappa(u)=\log(m\,\mathbb E e^{uX})$ is finite near the positive critical tilt $\theta$, with $\theta\kappa'(\theta)=\kappa(\theta)$ and $\kappa''(\theta)>0$. The law may be singular or lattice. Use fresh iid continuous tie keys and resample a generation on shortage. Off all affine lattices, any nonanticipating tie rule independent of the test marks suffices. The Brownian result allows real deterministic terminal times and cuts.
+**Theorems A, B and E.** In the discrete model, parents produce independent copies of a finite random list of displacements. Empty lists and dependence within a list are allowed. We require $\mathbb E\xi>1$ and a positive interior critical tilt $\theta$ of $\kappa(u)=\log\mathbb E\sum_j e^{uX_j}$ with $\theta\kappa'(\theta)=\kappa(\theta)$ and $\kappa''(\theta)>0$. Write $V_j=\theta X_j-\kappa(\theta)$ and $Y_*=\sum_j(1+(-V_j)_+)e^{V_j}$. Theorem A uses a power moment above one of $\sum_j e^{V_j}$. Theorem E replaces it by
 
-**Theorem C.** One fixed offspring law with $\xi\ge2$ and $\mathbb E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ gives two different subsequential pair merger probabilities at age $\lfloor L^3\rfloor$ even with standard Gaussian steps. Thus a bare $L\log L$ hypothesis is insufficient. The case of a finite logarithmic second moment remains open here.
+$$
+\mathbb E[Y_*(1+\log^+Y_*)^3]<\infty .
+$$
 
-**Theorem D.** Fix a nonnegative function $g(n)=o((\log n)^2)$. There exists one count law with the moment properties of Theorem C and $\mathbb E[\xi g(\xi)]<\infty$ such that every finite speed $c\ge 2\pi^2\log\mathbb E\xi$ occurs along a subsequence for standard Gaussian steps. For each speed the same subsequence works for all fixed sample sizes and all finite lists of deterministic cuts as in Theorem A. The law may depend on $g$. Section 9 also gives a necessary lower bound for convex moment conditions guaranteeing convergence. The stochastic estimates remain analytic.
+More generally, (T) requires a third logarithmic moment of $Y_1=\sum_j e^{V_j}$ together with $u^3\mathbb E[Y_*\mathbf 1_{\{Y_*>e^u\}}]\to0$. Section 13 exhibits a law satisfying (T) for which the stronger displayed condition fails. Lemma 4 characterizes moments of the nonlinear wave source. Its converse concerns that source alone.
+
+With iid steps independent of the count either sufficient condition amounts to $\mathbb E[\xi(\log^+\xi)^3]<\infty$. With dependent families even an infinite mean count is possible. At ties use fresh iid continuous keys. Resample a generation on shortage. Off all affine lattices any nonanticipating tie rule independent of the test marks suffices. The walk uses integer observations. Theorem B allows real deterministic terminal times and cuts in the Brownian model.
+
+**Theorem C.** One fixed offspring law with $\xi\ge2$ and $\mathbb E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ gives two different subsequential pair merger probabilities at age $\lfloor L^3\rfloor$ even with standard Gaussian steps. Thus a bare $L\log L$ hypothesis is insufficient. Whether a finite logarithmic second moment suffices remains open here.
+
+**Theorem D.** Fix a nonnegative function $g(n)=o((\log n)^2)$. There exists one count law with the moment properties of Theorem C and $\mathbb E[\xi g(\xi)]<\infty$ such that every finite speed $c\ge 2\pi^2\log\mathbb E\xi$ occurs along a subsequence for standard Gaussian steps. For each speed the same subsequence works for all fixed sample sizes and all finite lists of deterministic cuts as in Theorem A. The law may depend on $g$. The same law has a subsequence with a standard coalescent limit on scales $b$ satisfying $L^2=o(b)$ and $b=o(L^3)$. Section 9 also gives a necessary lower bound for convex moment conditions guaranteeing convergence. Proposition 2 bounds the speed increase in terms of the batch profile, with a sharp leading coefficient. In the separated construction, finite second logarithmic moment would force the stage speeds back to the ordinary rate. The stochastic estimates remain analytic.
 
 ## Reading the proof
 
 - Sections 1–6 derive the rate from the principal eigenfunction. Proposition 1 treats a scale-dependent law that adds rare large families.
 - Sections 7–8 pass from inherited colours to one joint ancestral sample. The count comparison (31) requires inheritance without reassignment from $r$ to $t$ and $(t-r)/D^2\to\infty$.
 - Sections 9–10 construct the fixed-law counterexamples, vary the subsequential speed and examine genealogy-dependent tie rules on a lattice.
-- Sections 11–13 give the short-window consequences, examples, finite checks and formalization scope.
+- Section 11 derives short-window consequences. Section 12 proves Theorem E by controlling all terminal tests of each family together and matching the critical wave over a growing interval.
+- Sections 13 and 14 give examples and specify the scope of the finite checks and archived formalization.
 
-## What the Lean 4 companion proves
+## What the archived Lean 4 companion proves
 
-The Stage-1 formalization is partial. The 97 modules, including the import root, contain 568 public theorems and 343 definitions or abbreviations. Weak convergence of the selected systems and the infinite-population limits used in Theorems A–D and Proposition 1 remain analytic.
+The Stage-1 formalization is partial. Its genealogy reductions concern the previous independent-step setting and integer cuts at or after $n_0=\lceil2(L+3\log L)^2\rceil$. The extension to dependent lists, the comparison with time zero, strict monotonicity of the rate, the shorter scale in Theorem D, Theorem E and Proposition 2 are analytic. The 97 modules, including the import root, contain 568 public theorems and 343 definitions or abbreviations. Weak convergence of the selected systems and the infinite-population limits used in Theorems A–E and Proposition 1 remain analytic.
 
 ### The moment boundary and Theorem C
 
@@ -71,30 +82,20 @@ For an inherited colour, `localized_count_limit` compares its count fraction $C$
 
 `theoremD_moments` establishes the moment construction. `convex_moment_boundary` characterizes when the logarithmic boundary is compatible with a finite convex moment. Neither result requires convergence.
 
-`theoremD_boundary` assumes supported profiles, spectral wall data and the changing-row Gaussian joint limits for every bounded base on counts at least two at each fixed profile and positive intensity. It derives one law for all finite speeds in the stated range and one subsequence per speed for all integer-cut tests and child orders preserving parentage. The pair probability can also approach one. `convex_necessity` uses the same analytic inputs and a universal pair-convergence guarantee to deduce the lower bound. Sufficiency remains open.
+`theoremD_boundary` assumes supported profiles, spectral wall data and the changing-row Gaussian joint limits for every bounded base on counts at least two at each fixed profile and positive intensity. It derives one law for all finite speeds in the stated range and one subsequence per speed for all integer-cut tests in the archived range and child orders preserving parentage. The pair probability can also approach one. `convex_necessity` uses the same analytic inputs and a universal pair-convergence guarantee to deduce the lower bound. Sufficiency remains open.
 
-See `LEAN_BUNDLE/SCOPE.md` for the hypotheses and `LEAN_BUNDLE/reference/main.tex` for the exact source. The clocks for the selected processes still require the analytic estimates.
+Within the archived companion, `LEAN_BUNDLE/SCOPE.md` gives the hypotheses and `LEAN_BUNDLE/reference/main.tex` identifies the corresponding historical source. The clocks for the selected processes still require the analytic estimates.
 
 ## Reproduction
 
-Check the downloaded sources before rebuilding. For a full release also run `shasum -a 256 -c RELEASE-SHA256SUMS.txt` in the directory containing the published PDF and companion. Run the following in the package directory with Python 3.8 or newer, assertions enabled, and Tectonic.
+The checksums cover the files as distributed, including the archived PDF. Use a separate output directory for a fresh typeset copy of the source. The bibliography is embedded.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 OMP_NUM_THREADS=1 python3 -IB verify.py
-tectonic main.tex
 ~~~
 
-The bibliography is embedded. The Python companion uses only the standard library. Its integer and rational checks cover finite sampling, selection, thresholds and merger identities. Its floating-point calculations illustrate the periodic correction, saturation integral and spectral derivatives.
-
-To check the companion in a fresh directory, place the archive there and run
-
-~~~sh
-tar -xJf brunet-derrida-lean4-2.4.0.tar.xz
-(cd LEAN_BUNDLE && python3 -IB check_bundle.py)
-~~~
-
-This file check verifies the internal hashes, the decompressed export and the recorded verification data. It starts no proof checker. `LEAN_BUNDLE/verification.json` records the four remote checks, including the Nanoda replay. `LEAN_BUNDLE/README.md` describes the pinned Linux environment.
+The Python companion uses the standard library and requires Python 3.8 or newer with assertions enabled. Its integer and rational checks cover finite sampling, selection, thresholds and merger identities. Its floating-point calculations illustrate the periodic correction, saturation integral and spectral derivatives. The script does not certify the asymptotic theorems.
 
 ## Author contributions and use of AI
 

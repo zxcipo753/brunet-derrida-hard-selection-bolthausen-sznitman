@@ -4,7 +4,6 @@
 \usepackage[margin=28mm,top=27mm,bottom=27mm,footskip=14mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
-\usepackage{xcolor}
 \usepackage[hidelinks,
   pdfauthor={Qian Peng and Peiwei Wu},
   pdftitle={The Bolthausen--Sznitman coalescent in exact-size Brunet--Derrida systems},
@@ -16,6 +15,7 @@
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
 \newcommand{\id}[1]{\texttt{#1}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\E}{\mathbb{E}}
@@ -42,25 +42,27 @@ exact-size Brunet--Derrida systems}
 \vspace{-1.1em}
 
 \begin{abstract}
-In a branching random walk retaining the $N$ rightmost children,
-the genealogy of a fixed uniform sample converges on the $(\log N)^3$
-scale to the Bolthausen--Sznitman coalescent if the walk has an
-interior critical tilt and the family size has a moment of order
-$p>1$. We start from a point and prove finite-dimensional convergence
-with uniform tie breaking and resampling on shortage. Family sizes
-$\xi$ are iid with mean $m>1$, and the iid steps $X$ are independent
-of them. For $\kappa(u)=\log(m\E e^{uX})$ we require a positive
-interior minimizer $\theta$ of $\kappa(u)/u$ with $\kappa''(\theta)>0$.
-The coalescent speed is $\pi^2\theta^2\kappa''(\theta)$ for both lattice
-and nonlattice steps and $2\pi^2$ for rate-one binary Brownian branching with
-leftmost deletion. Ancestral cuts may start at
-$\lceil 2(\log N+3\log\log N)^2\rceil$.
-Without the power moment, even standard Gaussian steps allow multiple
-subsequential speeds. We construct a single offspring law satisfying
-$\E[\xi(\log\xi)^q]<\infty$ for $0\le q<2$ but not for $q=2$.
-For this law every finite speed $c\ge 2\pi^2\log\E\xi$ occurs along a
-subsequence depending only on $c$. Rare large families change the
-principal eigenfunction that determines the speed.
+For a branching random walk retaining the $N$ rightmost children,
+the genealogy of one fixed uniform sample converges on the
+$(\log N)^3$ scale to the Bolthausen--Sznitman coalescent of speed
+$\pi^2\theta^2\kappa''(\theta)$ under a third logarithmic moment
+condition. For iid steps $X$ independent of the offspring count
+$\xi$, we require $\E\xi>1$, $\E[\xi(\log^+\xi)^3]<\infty$
+and a positive interior critical tilt $\theta$ of
+$\kappa(u)=\log(\E\xi\,\E e^{uX})$ with positive curvature.
+We allow lattice laws, break ties uniformly and resample on shortage.
+A weighted version covers dependent siblings and even finite
+families of infinite mean size. For rate-one binary branching
+Brownian motion with leftmost deletion the speed is $2\pi^2$.
+From a common point we prove finite-dimensional convergence for
+deterministic terminal times $\tau_N\sim T(\log N)^3$, $0<T<\infty$,
+with ancestral cuts all the way back to time zero.
+
+For independent standard Gaussian steps a single law of $\xi\ge2$
+with $\E[\xi(\log\xi)^q]<\infty$ for every $0\le q<2$ can realize
+every finite speed $c\ge 2\pi^2\log\E\xi$ along subsequences.
+For this law $\E[\xi(\log\xi)^2]=\infty$. It also admits a subsequence with a nondegenerate coalescent limit
+on a scale strictly between $(\log N)^2$ and $(\log N)^3$.
 \end{abstract}
 
 \section*{The sampled genealogy}
@@ -75,20 +77,21 @@ particles exposed to deletion. We study this question for two systems
 whose population size is always exactly $N$.
 
 \subsection*{Models and sampling}
-In the \emph{$N$-BRW}, each parent at $y$ is replaced by a family of
-$\xi$ children at $y+X_j$. Family sizes are independent copies of a
-nonnegative integer variable with mean $1<m=\E\xi<\infty$.
-All displacements are independent copies of a real variable $X$,
-independent also of the counts. Retain the $N$ rightmost children,
-using fresh iid continuous keys at ties, independent of
-reproduction, ancestry and all auxiliary marks.
+In the \emph{$N$-BRW}, a parent at $y$ is replaced by children at
+$y+X_1,\ldots,y+X_\xi$. The families $(\xi,X_1,\ldots,X_\xi)$
+are independent copies of a finite random list, possibly empty,
+with $m=\E\xi>1$. We allow $m=\infty$ and arbitrary dependence
+within a list. Retain the $N$ rightmost children, using fresh iid
+continuous keys at ties, independent of reproduction, ancestry and
+all auxiliary marks.
 
 If fewer than $N$ children are born, resample the generation until
 there are enough. For the proof we use the capped process that keeps
 all children on a shortage and assigns an arbitrary partition array
 if any shortage occurs. To couple the conventions choose $b>0$ small
-enough that $\rho=e^b\E e^{-b\xi}<1$, using the right derivative
-$1-m$ at zero. Up to the first shortage there are $N$ parents.
+enough that $\rho=e^b\E e^{-b\xi}<1$. Indeed we can first
+truncate $\xi$ at a fixed level with truncated mean above one
+and use the negative right derivative at zero for that count. Up to the first shortage there are $N$ parents.
 The probability of a shortage in $n$ steps is therefore at most
 $n\rho^N$ by the exponential Markov inequality. This tends to zero
 on every horizon below. Conditioning on no shortage gives the same
@@ -100,15 +103,31 @@ motions and split in two at their current position at rate one.
 Remove one leftmost particle immediately at every split, resolving
 ties independently of the test marks.
 
-For the walk let $\kappa(u)=\log(m\,\E e^{uX})$. Assume there is
-$\theta>0$ in an open interval of finiteness of $\kappa$ with
-\[
-   \theta\kappa'(\theta)=\kappa(\theta),\qquad
-   a=\theta^2\kappa''(\theta)>0 .
-\]
-Strict convexity makes $\theta$ the unique positive interior minimizer
-of $\kappa(u)/u$, since the derivative of $u\kappa'(u)-\kappa(u)$ is
-$u\kappa''(u)$. We need no raw moment of the negative part of $X$.
+For the walk write $\kappa(u)=\log\E\sum_{j\le\xi} e^{uX_j}$.
+Assume that for some $\theta>0$ in an open interval of finiteness
+of $\kappa$,
+\begin{equation*}\tag{W}\label{eq:walk}
+ \begin{gathered}
+ \theta\kappa'(\theta)=\kappa(\theta),\qquad
+ a=\theta^2\kappa''(\theta)>0,\\
+ \E\Big(\sum_{j\le\xi} e^{\theta X_j}\Big)^{1+\epsilon}<\infty
+ \quad\text{for some }\epsilon>0 .
+ \end{gathered}
+\end{equation*}
+Theorem~\ref{thm:log} below weakens the power moment to a
+logarithmic moment. The derivative of $u\kappa'(u)-\kappa(u)$ is $u\kappa''(u)$.
+Strict convexity therefore makes $\theta$ the unique positive
+interior minimizer of $\kappa(u)/u$.
+
+For iid steps $X$ independent of the count, $\kappa(u)=\log(m\E e^{uX})$
+and finiteness near $\theta$ forces $m<\infty$. In this case the last
+condition in \eqref{eq:walk} is equivalent to $\E\xi^p<\infty$ for some
+$p>1$. Conditional Jensen gives necessity. For sufficiency take
+$1<r\le p$ close enough to one and bound the $r$th moment by
+$\E\xi^r\,\E e^{r\theta X}$. There is no raw moment condition on the
+negative part of $X$. In general, lattice support refers to the
+intensity $\E\sum_{j\le\xi}\delta_{X_j}$.
+
 For Brownian motion take $\kappa(u)=1+u^2/2$, $\theta=\sqrt 2$ and $a=2$.
 In both models put
 \[
@@ -116,7 +135,9 @@ In both models put
  n_0=\lceil 2D^2\rceil .
 \]
 Start all $N$ particles at zero, or equivalently at any common point.
-Use the first $n_0$ units of time to prepare the population.
+The proof uses $n_0$ units of time to prepare the population. We will
+show that no initial particle accounts for a positive fraction of
+the reproductive mass at $n_0$ in the limit.
 
 At a deterministic terminal time $\tau_N$, take one ordered uniform
 sample of $k$ distinct particles, independently of the forest given
@@ -138,29 +159,26 @@ for a merger of size $j$ is $b/[j(j-1)]$, and the total jump rate is
 $b-1$. In particular a pair coalesces at unit rate.
 
 \begin{theorem}[Integer terminal time]\label{thm:integer}
-For the walk assume $\E\xi^p<\infty$ for some $p>1$.
-In either model fix $k\ge1$ and $0<T<\infty$. Take
-$\tau_N=n_0+\lceil TL^3\rceil$. For any finite list of deterministic
-integer cuts $s_{N,j}\in[n_0,\tau_N]$ satisfying
+In either model, with \eqref{eq:walk} for the walk, fix $k\ge1$.
+Let $\tau_N$ be deterministic integers with
+$\tau_N/L^3\to T\in(0,\infty)$. For any fixed finite list of
+deterministic integer cuts $s_{N,j}\in[0,\tau_N]$ satisfying
 $(\tau_N-s_{N,j})/L^3\to t_j\in[0,T]$, we have
 \[
  \big(\Pi_N(s_{N,j})\big)_{j=1}^d
           \dto \big(\Pi(\alpha t_j)\big)_{j=1}^d .
 \]
-The same holds for any integer $\tau_N$ with
-$(\tau_N-n_0)/L^3\to T$. The oldest cut may equal $n_0$.
-If the displacement law of the walk is supported on no affine lattice,
-the conclusion holds also for any nonanticipating tie rule independent
-of the test marks.
+If the displacement intensity is supported on no affine lattice,
+the walk conclusion holds also for any nonanticipating tie rule
+that uses neither the test marks nor their randomness.
 \end{theorem}
 
 \begin{theorem}[Continuous terminal time]\label{thm:continuous}
-For the $N$-BBM the conclusion of Theorem~\ref{thm:integer} holds for
-real deterministic $\tau_N=n+v_0$, where $n$ is an integer,
-$0\le v_0<1$ may depend on $N$, and $(\tau_N-n_0)/L^3\to T$.
-The cuts may be arbitrary real deterministic times in $[n_0,\tau_N]$
-with the indicated limiting ages. In particular one may take
-$\tau_N=n_0+TL^3$ and $s_{N,j}=\tau_N-t_jL^3$.
+For the $N$-BBM the conclusion of Theorem~\ref{thm:integer} holds
+for real deterministic terminal times $\tau_N$ with
+$\tau_N/L^3\to T\in(0,\infty)$ and real deterministic cuts in
+$[0,\tau_N]$ with the indicated limiting ages.
+In particular one can take $\tau_N=TL^3$ and $s_{N,j}=\tau_N-t_jL^3$.
 \end{theorem}
 
 One unit of standard coalescent time corresponds to
@@ -173,7 +191,9 @@ One unit of standard coalescent time corresponds to
 The walk assertion includes empty families, infinite count variance
 and singular displacement laws, both on and off affine lattices.
 In particular, the deterministic choice $\xi=2$ gives the binary walk
-with $m=2$. The clock has no periodic multiplier. Section~\ref{sec:ties}
+with $m=2$. The clock has no periodic multiplier.
+One can also take $\tau_N=n_0+\lceil TL^3\rceil$ and use $n_0$
+as the oldest cut, the form needed below. Section~\ref{sec:ties}
 shows why independence from the marks alone is insufficient on a lattice.
 
 \begin{theorem}[Two cubic clocks for one offspring law]\label{thm:failure}
@@ -191,8 +211,10 @@ where $\alpha_U$ is given by \eqref{eq:4}.
 
 Thus the bare $L\log L$ condition on the count cannot guarantee even
 a common pair limit at one positive cubic age. No change of the constant
-in a putative exponential pair law repairs this failure. We leave open
-whether $\E[\xi(\log^+\xi)^2]<\infty$ suffices. This logarithmic second
+in a putative exponential pair law repairs this failure.
+For iid steps independent of the count we leave open
+whether $\E[\xi(\log^+\xi)^2]<\infty$ suffices under the tilt and
+curvature assumptions. This logarithmic second
 moment is distinct from the ordinary second moment, which already falls
 within Theorem~\ref{thm:integer}.
 
@@ -213,12 +235,58 @@ such that for every finite $c\ge 2\pi^2\log\E\xi$ there is a
 subsequence of population sizes along which the joint partition
 conclusion of Theorem~\ref{thm:integer} holds with speed $c$.
 The subsequence depends on $c$ alone once the law is fixed.
+For the same law there are population sizes $N_i$ and scales
+$b_i$ with $L_i^2=o(b_i)$ and $b_i=o(L_i^3)$, where
+$L_i=\log N_i$, for which the conclusion
+holds with time scale $b_i$ in place of $L_i^3$ and speed one.
 \end{theorem}
 
-We do not exclude other subsequential limits. The construction first
+In particular the pair probabilities in Theorem~\ref{thm:failure}
+have, for the law of Theorem~\ref{thm:speeds}, a cluster set containing
+$[1-\exp(-2\pi^2\log\E\xi),1]$. We do not exclude other limits.
+The construction first
 varies the size and frequency of the rare families to vary the
 eigenfunction. Only then do we choose the population sizes, so no
 estimate uniform over these perturbations is needed.
+
+The positive result extends considerably below the power moments.
+For a walk with the same critical tilt put
+$V_j=\theta X_j-\kappa(\theta)$. We take $\log^+0=0$.
+
+\begin{theorem}[Logarithmic moment]\label{thm:log}
+All conclusions of Theorem~\ref{thm:integer} for the walk hold
+when the last condition in \eqref{eq:walk} is replaced by
+\begin{equation*}\tag{L}\label{eq:log}
+     \E[Y_*(1+\log^+ Y_*)^3]<\infty,\qquad
+     Y_*=\sum_{j\le\xi}(1+(-V_j)_+)e^{V_j}.
+\end{equation*}
+More generally, with $Y_1=\sum_j e^{V_j}$, it suffices that
+\begin{equation*}\tag{T}\label{eq:weaker}
+ \E[Y_1(1+\log^+Y_1)^3]<\infty,\qquad
+ u^3\E[Y_*\,\one_{\{Y_*>e^u\}}]\longrightarrow0
+ \quad (u\to\infty).
+\end{equation*}
+For iid displacements independent of the count, each of
+\eqref{eq:log} and \eqref{eq:weaker} is equivalent to
+$\E[\xi(\log^+\xi)^3]<\infty$ under the other assumptions.
+\end{theorem}
+
+Since $Y_1\le Y_*$, the first bound in \eqref{eq:weaker} follows
+from \eqref{eq:log}. The second follows by bounding the left side
+by the tail of the integrable variable in \eqref{eq:log}.
+In the iid case
+both $Y_1$ and $Y_*$ are sums of $\xi$ iid terms of positive mean
+with some moment above one, independent of $\xi$. Apply Jensen's
+inequality conditionally, first in expectation and then to the
+average within each nonempty family, with the convex function
+$x(1+\log^+x)^3$ on $[0,\infty)$. For the upper bound use
+$\log^+(\xi x)\le\log^+\xi+\log^+x$.
+For general families \eqref{eq:walk} implies \eqref{eq:log} by
+Lemma~\ref{lem:family} below. We first give the proof with a power
+moment, which also treats the Brownian system and the varying laws
+needed for the counterexamples. Section~\ref{sec:log} proves
+Theorem~\ref{thm:log} and identifies where the third logarithmic
+moment enters.
 
 \subsection*{Selection, absorption and ancestry}
 Brunet, Derrida, Mueller and Munier \cite{BDMM06,BDMM07} predicted
@@ -228,7 +296,10 @@ travelling waves. Their prediction also specifies the coefficient
 $\theta^3c''(\theta)=\theta^2\kappa''(\theta)$, so the predicted pair time scale
 is exactly $L^3/\alpha$. Their solvable exponential model has a
 logarithmic scale. The two selection rules considered here appear
-in Berestycki's formulation \cite[Sections~9.1.1 and~9.1.3, Conjecture~86]{JB}.
+in J.~Berestycki's formulation \cite[Sections~9.1.1 and~9.1.3,
+Conjecture~86]{JB}. For the binary walk N.~Berestycki
+\cite[Conjecture~6.1]{NB} specifies convergence of the sampled
+partitions in finite-dimensional distributions.
 
 Berestycki, Berestycki and Schweinsberg
 \cite[Theorem~3]{BBS} obtained Bolthausen--Sznitman genealogies for
@@ -269,13 +340,14 @@ moments. See also the results on ranked frequencies \cite{StonePop}
 and the discrete coalescence tails under additional structural
 hypotheses \cite{StoneTail}.
 
-We work from a point start with a specified first cut. For the walk we
-use independent displacements, allow empty families and need only one
-count moment above one and a local tilt neighbourhood. Theorem~\ref{thm:failure}
-isolates the effect of the count tail with the displacement law held
-Gaussian. Our arguments are independent of Stone's estimates. We make
-no assertion about stationary starts or uncensored mean merger times
-under our hypotheses.
+Our proof starts from coincident particles and reaches the founding
+generation. It uses a local tilt neighbourhood and a third logarithmic
+moment of the weighted family size in \eqref{eq:log}. Empty lists are allowed and the
+mean number of children can even be infinite. Theorems~\ref{thm:failure}
+and~\ref{thm:speeds} isolate the role of reproduction by keeping the
+individual steps independent and Gaussian. The proofs do not invoke
+Stone's estimates. Stationary starts and uncensored mean merger times
+under our hypotheses are outside the results here.
 
 The limiting sampling calculation uses the relation between stable
 subordinators, Poisson--Dirichlet partitions and the genealogy of
@@ -318,9 +390,17 @@ particle. Descendants inherit the whole word. A uniform terminal draw
 then records all the cuts at once, up to a collision probability that
 vanishes as the alphabet grows.
 
-The key comparison concerns two ways of weighting a colour. One
-weights descendants near the front by their reproductive potential.
-The other simply counts the particles exposed to deletion.
+The key comparison concerns two ways of weighting a colour.
+Write $p_i$ for its share of the reproductive mass near the front.
+We show that the particles exposed to deletion carry the same
+proportions after a sufficiently long period of inheritance.
+This is also what makes the clock identifiable. A Laplace test at
+parameter $\lambda_i$ sees a bulk drift with coefficient
+$b_R+\alpha_U\log\lambda_i$ and a second drift from deletion.
+Once the latter is proportional to $p_i$, integrating a difference
+of products against $dr/r$ cancels both common terms. The remaining
+$\log\lambda_i$ term gives the stable sampling law.
+
 Sections~\ref{sec:strip}--\ref{sec:prep} construct the tilted profile
 and control returns to the selection edge. Sections~\ref{sec:wave}--\ref{sec:product}
 match a critical wave to the interior eigenfunction. For singular
@@ -334,11 +414,19 @@ colours. Interval tests on reversed surviving paths allow a threshold
 chosen after seeing the offspring. A normalized product then cancels
 the common term and identifies the joint sample law.
 We carry a second, scale-dependent reproduction law through this
-argument. Its rare families change the interior operator.
+argument. Its rare families change the interior operator. Their
+contribution to the clock combines with that of the upper zero to
+give the squared slope at the lower zero, divided by the squared
+norm of the eigenfunction and multiplied by $a/2$.
 Section~\ref{sec:counter} uses that change at separated scales to
 construct a single fixed law and then to realize the speeds of
-Theorem~\ref{thm:speeds}. Sections~\ref{sec:ties}--\ref{sec:examples}
-examine ties, short windows and examples. Section~\ref{sec:formal}
+Theorem~\ref{thm:speeds}. Proposition~\ref{prop:cost} bounds the
+increase in speed in terms of the batch profile and explains
+the logarithmic moment cost of this construction. Sections~\ref{sec:ties} and~\ref{sec:windows}
+examine ties and short windows. Section~\ref{sec:log} replaces
+power concentration by a sum of squared transition kernels and
+uses a smooth join at the upper edge. Examples follow in
+\sect{examples}. Section~\ref{sec:formal}
 describes the formalized parts of the argument.
 
 \section{A second experiment and its principal eigenfunction}\label{sec:strip}
@@ -362,16 +450,18 @@ With the remaining probability add no batch. For large $D$ this is a
 probability law and its mean total size is exactly $m_D$. The batch
 parameter ranges over $[4/5,9/10]$ only. Every child,
 including a batch child, has its own independent displacement. In I set
-$m_D=m$ for the walk and use the fixed Brownian cumulant for the
-$N$-BBM. For the walk in either experiment use $\kappa_D,\theta_D,a_D$ computed with
-$m_D$. Write $a=\lim a_D$. In II the Gaussian cumulant gives
+$m_D=m$ for the walk and use the fixed cumulant of the
+corresponding model. In II use $\kappa_D,\theta_D,a_D$ computed
+with $m_D$. Write $a=\lim a_D$. In II the Gaussian cumulant gives
 $\theta_D=\sqrt{2\log m_D}$ and $a_D=2\log m_D=a+O(D^{-2})$.
 The fixed base law in II can have very large support. All limits for II
 first keep that law fixed.
 
-For a walk use single-step critical coordinates
-$V=\theta_D X-\kappa_D(\theta_D)$.
-The tilted law $\nu_D(dz)=m_D e^z\Pr(V\in dz)$ is centred, has variance
+For a walk put $V_j=\theta_D X_j-\kappa_D(\theta_D)$ and use $V$
+for a single step when the displacements are iid and independent
+of the count. In I, $\theta_D=\theta$ and $\kappa_D=\kappa$.
+The tilted law
+$\nu_D(dz)=\E\sum_j e^{V_j}\delta_{V_j}(dz)$ is centred, has variance
 $a_D$ and a uniform exponential moment of $|z|$ near zero. Write $W\sim
 \nu_D$. In II, $V\sim\mathcal N(-a_D,a_D)$ and $W\sim\mathcal N(0,a_D)$.
 
@@ -383,6 +473,33 @@ Indeed, conditional on the Yule tree each marginal is distributed
 as $\sqrt2 B_1-2$ for standard Brownian motion $B$, and the mean leaf
 count is $e$. The displacements of two leaves generally share a path
 segment. We retain this dependence throughout.
+
+\begin{lemma}[One family]\label{lem:family}
+For the fixed walk or Brownian unit tree there exist $1<p\le2$
+and $1/p<\gamma<1$ such that
+\begin{equation*}\tag{M}\label{eq:family}
+             \E\Big(\sum_j e^{\gamma V_j}\Big)^p<\infty .
+\end{equation*}
+For the Brownian tree and for the ordinary children in II one can
+take $p=2$, $\gamma=3/4$, uniformly for large $D$.
+\end{lemma}
+\begin{proof}
+For the walk put $Y_r=\sum_j e^{rV_j}$. For some $r_0<1$ we have
+$\E Y_{r_0}<\infty$ and $Y_1\in L^{1+\epsilon}$.
+Choose $1<p<\min(2,1+\epsilon)$, then $\lambda>0$ small enough
+that $\gamma=\lambda r_0+1-\lambda>1/p$ and
+$p\lambda+p(1-\lambda)/(1+\epsilon)\le1$.
+H\"older's inequality first inside a family and then in expectation
+gives the claim from $Y_\gamma\le Y_{r_0}^\lambda Y_1^{1-\lambda}$.
+For Brownian motion condition on the tree, use the Gaussian marginal
+of each leaf and the finite second moment of the Yule count. The
+ordinary counts in II are bounded and the Gaussian parameters stay
+in a compact set.
+\end{proof}
+
+The two inequalities on $\gamma$ serve different purposes. The gain
+$1-\gamma$ gives concentration below a ceiling. The gain $p\gamma-1$
+makes the nonlinear error summable at the upper edge.
 
 Let $\Lambda_D,\phi_D$ be the lowest eigenvalue and positive eigenfunction
 of
@@ -491,8 +608,8 @@ on this time scale. These are pathwise statements about first moments.
 We record the local estimates used here, since total variation smoothing
 of translates of the free walk would be false in general.
 
-For $n$ steps of a fixed law of variance $a$ supported on no affine
-lattice, the
+For $n$ steps of the fixed tilted law of variance $a$, if it is
+supported on no affine lattice, the
 probability of any interval of fixed bounded length is its length times
 the normal density of variance $an$ at an endpoint, centred at the
 $n$-step mean, plus $o(n^{-1/2})$, uniformly in translates, lengths and
@@ -755,20 +872,28 @@ Before these exits $\mu_t(1)\le C_K$.
 
 \subsection{Concentration, returns and deletion heights}\label{sub:concentration}
 
-For the walk take $1<p\le2$ as in Theorem~\ref{thm:integer}, decreasing it if needed.
-Use $p=2$ for the Brownian unit tree. In II use
-$p=2$ for the bounded base. For an independent free forest over
+Take $p,\gamma$ as in Lemma~\ref{lem:family} and put
+$\delta_0=p(1-\gamma)>0$. For an independent free forest over
 $n\le qD^2$ with deterministic path constraints including an integer
 ceiling $C_*$ at all observations, consider terminal tilted sums against
-$|f|\le1$. In I the centred $p$th moment is at most
+$|f|\le1$. In I, with roots at $x\le H$ and $C_*\le H$, the
+centred $p$th moment is at most
 \begin{equation}\label{eq:12}
-                C_q n e^{(p-1)(C_*-D)}\mu_{\rm start}(1).
+              C_{q,A} n e^{\delta_0(C_*-D)}\mu_{\rm start}(1).
 \end{equation}
-This includes one step without a restriction on the parent height.
-Indeed for one walk family its absolute output to the power $p$ is at most
-$\xi^{p-1}\sum_j |w_j|^p$, where $|w_j|\le e^{C_*-D}$ and $|w_j|$
-is bounded by the child weight. Independence from $\xi$ gives
-$C e^{(p-1)(C_*-D)}e^{x-D}$ in expectation. Reveal successive generations
+Indeed each child weight satisfies
+\[
+ |w_j|\le e^{(1-\gamma)(C_*-D)}
+                 e^{\gamma(x+V_j+v-D)}.
+\]
+By \eqref{eq:family} the $p$th moment of the sum of absolute weights
+is at most $C e^{\delta_0(C_*-D)}e^{p\gamma(x-D)}$.
+Here $e^{p\gamma(x-D)}\le e^{(p\gamma-1)A}e^{x-D}$.
+For iid displacements independent of a count with finite $p$th
+moment one can use the stronger exponent $p-1$ with no starting
+ceiling, by bounding the power by $\xi^{p-1}\sum_j |w_j|^p$ and
+clipping $|w_j|^{p-1}$.
+Reveal successive generations
 and use the martingale of conditional terminal means. The remaining
 conditional means per unit weight are at most $e^{vqD^2}$. Centre the
 independent family increments, sum their $p$th moments and sum over
@@ -781,7 +906,8 @@ Even with a restriction on entire paths,
 $(\sum |w_j|)^2\le J e^{C_*-D}\sum |w_j|$. Conditional on the tree
 the expected unrestricted weight of each leaf is
 $e^{x-D} e^{(v-1)\Delta}$, and $\sup_{\Delta\le1}\E J^2<\infty$.
-This proves the one-step bound without any independence of siblings.
+This gives the stronger exponent one for a Brownian step, without
+any starting ceiling or independence of siblings.
 The same martingale argument gives \eqref{eq:12} for integer units, allowing
 additional continuous killing. We also use the one-step bound on
 shorter intervals.
@@ -882,17 +1008,21 @@ so that $\Pr((U_t^+)^c)\le\epsilon+o(1)$ throughout the horizon.
 
 Write $g=g_0$, $Z_n^i=\mu_n^i(g)$ for an inherited colour $i$,
 $Z_n=\mu_n(g)$ and $p_n^i=Z_n^i/Z_n$ with any probability-vector fallback.
-Fix $M>500/(p-1)$ and use it throughout, also in the inner ceiling
+Fix $M>500/\delta_0$ and use it throughout, also in the inner ceiling
 $C_*=D-M\log D$. At a fixed time $s_0$ at least $cN$ particles lie
 above $\ell_0+B+3$ with probability tending to one. For a walk a positive
 increment greater than a fixed $h>0$ in critical coordinates has
 positive probability by centring and nondegeneracy under the tilt.
-Use just the first ordinary child when present and a fixed sequence
-of floors increasing by $h$, applying binomial concentration at each
-of finitely many steps. In II the success probability has a uniform
+At each parent test whether at least one ordinary child has such an
+increment. The positive intensity of these steps gives positive
+success probability. The number above successive floors increasing
+by $h$ dominates the number of successful parents above the preceding
+floor. Apply binomial concentration for finitely many steps. In II the success probability has a uniform
 positive lower bound. We may confine these roots to a fixed bounded
-interval above the floor. For the fixed walk use the free forest law of large numbers
-at fixed time. For II the expected number above a high fixed offset is
+interval above the floor. For the fixed walk the free count above a fixed offset is
+integrable by \eqref{eq:3}, and its mean per root tends to zero as
+the offset grows. Apply the law of large numbers to this count,
+allowing a bounded shift for $vs_0$. For II the expected number above a high fixed offset is
 arbitrarily small relative to $N$ by \eqref{eq:3}, and the free count variance
 divided by $N^2$ is $O_{s_0}((1+e^{D/5})/N)$ by the ordinary branching
 second moment recursion.
@@ -918,6 +1048,92 @@ $Z_{n_0}\ge z_0>0$ except on upper failure or an event of probability
 $o(1)$. All free-tree estimates precede intersection with the future
 upper bounds.
 
+\subsection{The contribution of a founder}\label{sub:founder}
+The lower bound alone leaves open whether one of the original $N$
+particles has already established a macroscopic family. The following
+estimate permits us to place an ancestral cut before preparation ends.
+
+\begin{lemma}[Diffuse founder weights]\label{lem:founders}
+In both experiments, let $M_s^i$ be the part of $M_s$ descended from
+the $i$th initial particle, $1\le i\le N$. For fixed localization
+constants,
+\[
+       \one_{U_{n_0}^+}\max_i M_{n_0}^i\ \longrightarrow\ 0
+                        \quad\text{in probability}.
+\]
+\end{lemma}
+\begin{proof}
+Write $a_*=e^{C(1+A)/D^3}$ as in \eqref{eq:8}.
+For a step from $s$ test the free offspring of each actual parent
+with $g_{\ell_{s+1}}\one_{\{x\ge\ell_s\}}$, using upper suppression
+and the usual weight $e^{x-D}$ at the child position $x$.
+For this proof augment the history at each integer by all free
+continuations used through that integer, including those of deleted
+Brownian lines. Fresh trees remain independent given the current
+population. Centre each output given this enlarged $\cF_s$
+and multiply by $\one_{U_s^+}$. Write $\Delta_{s+1}^i$ for the sum
+of these differences over parents of founder $i$.
+On $U_{s+1}^+$ the proof of the bound on $M_s$ gives
+\[
+ M_{s+1}^i\le a_* M_s^i + \Delta_{s+1}^i +
+ C\big[(\ell_s-\ell_{s+1})\mu_s(1)+\rho_s\big].
+\]
+Indeed the mean on the old strip is bounded by \eqref{eq:8}
+and the floor derivative. Parents below it and survivors newly
+exposed by the falling floor cost $O(\rho_s)$ in total.
+The free outputs dominate all remaining survivors. We can afford
+the same additive bound for every founder if we start this recursion
+at a large fixed time $r$.
+
+For a parent at $x\le H$ the weighted test of a child at $y$ is
+at most $C_A e^{\gamma(y-D)}$ by \eqref{eq:8}. Thus the conditional
+$p$th moment of its centred family output in I is at most
+$C_A e^{p\gamma(x-D)}$ by \eqref{eq:family}.
+In II take $p=2$. The ordinary family and the batch diagonal obey
+this same bound, using bounded Gaussian moments and the bounded mean
+batch count. For the batch cross terms, writing $K$ for its count
+after upper suppression, we have
+\[
+ \E_x K^2
+ \le \frac{C}{D^3}\int_{(x-A)/D-O(e^{-D/10})}^{\infty}
+               e^{D(1-u)}w(u)\,du
+ \le C_A D^{-4}e^{D-x}.
+\]
+Here $\E_x$ refers to reproduction at $x$. The extra factor $D^{-1}$
+from integration is important. A single child's mean test is at most
+$CD e^{x-D}$ by \eqref{eq:3}. Thus the batch cross terms cost
+$C_A D^{-2}e^{x-D}$ by independence of their displacements.
+Bound the square of the combined output by twice the sum of the
+two squares.
+
+Apply the martingale inequality used for \eqref{eq:12}, exposing
+parents one by one. Upon summing over founders each parent is counted
+only once. With $0<d<p\gamma-1$ sufficiently small, \eqref{eq:11}
+gives
+\[
+\begin{aligned}
+ \E\max_i\left|\sum_{s=r}^{n_0-1}a_*^{n_0-1-s}\Delta_{s+1}^i\right|^p
+ &\le C_A\sum_{s=r}^{n_0-1}
+ \E\big[\one_{E_s}\mu_s(e^{-d(H-x)}+D^{-2})\big]\\
+ &\le C_A\big((1+r)^{-1/2}+D^{-1}\big).
+\end{aligned}
+\]
+The powers of $a_*$ are bounded. The accumulated additive bound
+on $U_{n_0}^+$ has expectation at most the same order, since
+$\ell_s-\ell_{s+1}\le C/(1+s)$ and vanishes after $L^2$.
+
+For fixed $r$, $\max_i M_r^i=o_{\Pr}(1)$. Indeed
+$g_{\ell_r}(x)\le C_r(1+|x-\ell_0|)$ on the strip. In I the free
+tree of each founder therefore gives an upper bound $Y_i/N$,
+where the $Y_i$ are iid integrable variables independent of $N$ in
+law, by the tilted first moment over $r$ steps (bound $vr$ by a
+constant). Use $N\Pr(Y_i>\epsilon N)\to0$. In II the corresponding
+free bound has second moment at most $C_r(1+e^{D/5})/N^2$ by
+conditioning on the tree, using the Gaussian marginals and the
+fixed-time count estimate above. Sum over the $N$ founders.
+Iterate the recursion, take $N\to\infty$ and then $r\to\infty$.
+\end{proof}
+
 \section{The critical wave without a Fourier gap}\label{sec:wave}
 
 Use the fixed law of I or the fixed \emph{ordinary} law of II, with its own
@@ -929,19 +1145,15 @@ $-V_0$ on a lineage. By Buraczewski, Iksanov and Mallein \cite[Section~1 and The
 positive with positive probability, and
 $\E[Y\one_{\{Y\le u\}}]\sim\log u$. This first-order result
 uses Condition S, including in the arithmetic case. Indeed the boundary
-identities and variance are exactly the tilt identities, $\sum_j e^{V_{0,j}}$
-has a $1+\epsilon$ moment by the count moment and the local exponential
-moment, and $\sum_j(-V_{0,j})_+e^{V_{0,j}}$ is bounded by a constant times the
-ordinary count. In fact, for the walk and $J$ ordinary children,
-convexity gives
+identities and variance are exactly the tilt identities.
+The first logarithmic condition follows from the power moment of
+$\sum_j e^{V_{0,j}}$, and the second from
 \[
- \E\Big(\sum_{j\le J}e^{V_{0,j}}\Big)^{1+\epsilon}
- \le \E J^{1+\epsilon}\,\E e^{(1+\epsilon)V_0},
- \qquad \sum_{j\le J}(-V_{0,j})_+e^{V_{0,j}}\le J/e.
+  \sum_j(-V_{0,j})_+e^{V_{0,j}}\le C_\gamma\sum_j e^{\gamma V_{0,j}}
 \]
-For Brownian motion condition on the Yule tree and use its finite
-count moments and the Gaussian marginal of each leaf. Thus both
-logarithmic requirements hold. In II only this fixed ordinary tree
+and Lemma~\ref{lem:family}. These arguments apply also to the
+Brownian unit tree by conditioning on its genealogy.
+In II only this fixed ordinary tree
 is used to construct the wave. The additive
 martingale vanishes and the branching property gives
 $Y\stackrel d=\sum_j e^{V_{0,j}}Y_j$ for independent copies. Extinction
@@ -959,38 +1171,38 @@ by dominated convergence after division by $\log u$. On $Y\le\epsilon e^s$
 the scaled deficit is $Y(1+O(\epsilon))$, and the rest contributes $o(s)$
 for fixed $\epsilon$.
 
+\begin{lemma}[The nonlinear source]\label{lem:source}
 The function $b$ and each of its derivatives decay exponentially
-at both ends. Differentiation under the Laplace integral is justified
-by $z^k e^{-z}\le C_k(1-e^{-z})$ for $k\ge1$ and $z\ge0$. At $-\infty$ use $|h^{(j)}|\le C_j h$ and $\E e^{-W_0}$
-finite. For a walk, at $+\infty$ put $t(s)=\E h(s-V_0)$ and let $J$ be the
-ordinary family size. Then
+at both ends. For any real deficits $0\le h_j\le1$ bounded by
+$C e^{-\gamma(s-V_{0,j})}$, the difference between the linear and
+union deficits, multiplied by $e^s$ and averaged over the family,
+is $O(e^{-(p\gamma-1)s})$ as $s\to+\infty$.
+\end{lemma}
+\begin{proof}
+For complex $h_j$ with $|1-h_j|\le1$, put $S=\sum_j|h_j|$.
+Telescoping the product gives
 \[
- b(s)=e^s R(t(s)),\qquad R(t)=\E[Jt-1+(1-t)^J].
+ \left|\sum_j h_j-1+\prod_j(1-h_j)\right|
+ \le \sum_j |h_j|\min\Big(2,\sum_{k<j}|h_k|\Big)
+ \le 2S^p .
 \]
-For $0<t\le1/2$, $|R^{(j)}(t)|\le C_j\E J^p\,t^{p-j}$.
-For $j=0,1$ split at $Jt=1$ and use the quadratic or linear small-argument
-bound respectively. For $j\ge2$ use the falling factorial times
-$(1-t)^{J-j}$, bounded by $C_j J^p t^{p-j}$. Since
-$|t^{(j)}|\le C_jt$ and $t\le C_\gamma e^{-\gamma s}$ for any
-$1/p<\gamma<1$, the assertion follows. In particular this estimate needs
-no untruncated second moment of the count.
+This proves the second assertion by \eqref{eq:family}, including for
+dependent siblings.
 
-For the Brownian unit tree let $J$ be the number of leaves and
-write $h_j=h(s-V_{0,j})$. In this case
-$b(s)$ is $e^s$ times the expectation of
-\[
-  \sum_j h_j-\Big(1-\prod_j(1-h_j)\Big)
-       =\sum_{i<j}h_i h_j\prod_{k<i}(1-h_k).
-\]
-Its $r$th derivative inside the expectation is bounded by
-$C_r(1+J^r)\sum_{i<j}h_i h_j$ using $|h^{(k)}|\le C_k h$.
-For $1/2<\gamma<1$ bound $h_j$ by
-$C_\gamma e^{-\gamma s+\gamma V_{0,j}}$.
-Conditional on the tree, joint Gaussian exponential moments of any
-two leaves are uniformly bounded because their covariance is at most
-two. This gives exponential decay after multiplication by $e^s$.
-The same pair estimate, without derivatives, controls the nonlinear
-error for any deficits in $[0,1]$ with this exponential bound.
+To obtain all derivatives at once, extend $h$ to $|\Im z|<\pi/2$
+by its Laplace formula. There $|1-h(z)|\le1$, and for $s=\Re z$
+we have $|h(z)|\le C h(s)\le C_\gamma e^{-\gamma s}$, since
+$|1-e^{-u}|\le\min(2,|u|)$ for $\Re u\ge0$.
+Thus $F(z)=e^z h(z)$ is $O(e^{\eta s})$ for any $0<\eta<1$,
+using its linear bound on the positive real axis. Take $\eta$
+small enough that $\E e^{-\eta W_0}<\infty$.
+Then $\E F(z-W_0)-F(z)$ is holomorphic and $O(e^{\eta s})$ on
+the left. By the branching identity it also equals $e^z$ times
+the expectation of the expression inside the absolute value above
+with $h_j=h(z-V_{0,j})$. The product estimate gives the exponential
+bound on the right. Cauchy's estimates on discs of fixed radius
+less than $\pi/2$ finish the proof.
+\end{proof}
 
 \subsection{The frequency calculation}\label{sub:fourier}
 
@@ -1099,8 +1311,8 @@ $E_{P,l}(d)$. For each fixed $A$,
 On compact sets the fixed wave identity and local uniform convergence
 $F_P\to F$ give the claim by the product Lipschitz inequality and the
 tilted integrable linear bound. At large $d$ the nonlinear error relative
-to the linear mean is $O(e^{-(p\gamma-1)d})$ by the bound for $R(t)$, or the Brownian pair estimate, since
-all deficits are bounded by $C_\gamma e^{-\gamma d}$. The linear
+to the linear mean is $O(e^{-(p\gamma-1)d})$ by Lemma~\ref{lem:source}, since all deficits are bounded by
+$C_\gamma e^{-\gamma d}$. The linear
 difference for the globally convolved shape is $(b*\zeta_P)(d-l)$,
 bounded by $C_j(1+d)^{-j}$ for every fixed $j$ uniformly in $P\ge1$.
 Returning to $F$ on $d\le d_*$ incurs an exponentially small tilted
@@ -1264,7 +1476,8 @@ In I the residual of the extra modes is $O_{[P]}(D^{-3})$ and their size is
 bounded. In II the Gaussian expansion of Section~\ref{sub:long} gives
 $D^{-2}(\Lambda_D-\lambda_l^*) f_l^*+O(D^{-3})$ by \eqref{eq:24}. The
 $O_{[P]}(D^{-3})$ here is an \emph{absolute} error against the unnormalized
-tilted mass, whose expected total is $O(D^{-1})$.
+tilted mass. For $n\ge n_0$ the precise bound used here is
+$\E[\one_{U_n^+}\mu_n(1)]=O_{A,T}(D^{-1})$ by \eqref{eq:11}.
 
 \subsection{The integrated one-step error}\label{sub:residual}
 
@@ -1336,7 +1549,7 @@ weighted bins. The analytical comparison terms in \eqref{eq:26} are negligible
 on this top range by \eqref{eq:10}.
 
 For $d>2J_D$ in I the nonlinear error after scaling is $O(e^{-cd})$
-by the estimate for $R(t)$ or the Brownian pair bound in Section~\ref{sec:wave}. In II use \eqref{eq:23}, \eqref{eq:24}.
+by Lemma~\ref{lem:source}, absorbing $e^{\gamma v}$ into the constant. In II use \eqref{eq:23}, \eqref{eq:24}.
 The upper replacement of the full-line shape costs
 $C_P(1+d)e^{-cd}$ under \eqref{eq:3} on $R\le x<D-2J_D$, since the gap is at
 least $d/2$ and the extensions grow at most linearly times a small
@@ -1563,6 +1776,8 @@ mass on $G_s$ is $O(D^{-1})$. The bound follows by computing the
 difference of nested free means, since no upper-suppressed batch
 occurs on $G_t$.
 
+In the following visit estimates start from $\one_{G_s}\mu_s$
+and use only free means for subsequent upper bounds.
 For the upper cutoff, paths visiting $(C_*,\infty)$ by
 $t-\lceil\epsilon D^2\rceil$ contribute $o(D^{-1})$ expected mass
 at that intermediate time for fixed
@@ -1590,7 +1805,7 @@ This proves the reduction.
 
 \paragraph{Discrete generations.}
 Track the restricted group with its inherited start multiplier along
-the actual population. At a step use the largest deleted height $b_j$
+the actual population. At the step into generation $j$ use the largest deleted height $b_j$
 or $-\infty$ if none. At a tied cutoff let $\gamma_j$ be the fraction
 of that level retained, from the entire child population. Above the
 cutoff keep all children and below it none. With independent keys,
@@ -1600,7 +1815,7 @@ relative to multiplication by $\gamma_j$ has conditional variance at
 most the sum of squared tagged weights at that level, by the sampling
 without replacement formula. This is at most $e^{C_*-D}$ times the total
 tracked free weight below $C_*$. Its conditional expectation given the
-preceding generation is at most $C e^{C_*-D}\mu_j(1)$ by \eqref{eq:3}.
+preceding generation is at most $C e^{C_*-D}\mu_{j-1}(1)$ by \eqref{eq:3}.
 The assertion is vacuous when the level is outside the tracked strip.
 
 Consequently, for the total and each colour, the terminal test equals,
@@ -1609,7 +1824,7 @@ the kernel with the recorded thresholds, fractional retentions and
 extra restrictions. Indeed at each step take the inner-suppressed
 free children of the \emph{current actual tagged group}, before overall
 selection. Their interval error is $O(D^{-20})$ with simultaneous high
-probability by \eqref{eq:12}, \eqref{eq:13}, the quantile argument and $M>500/(p-1)$,
+probability by \eqref{eq:12}, \eqref{eq:13}, the quantile argument and $M>500/\delta_0$,
 stopping on violation of the mass bound. The tie error has the same
 tolerance by the preceding variance bound. Insert the mean and the
 signed errors into the recursion. The inner mean multiplier in II is
@@ -1802,8 +2017,9 @@ For a walk retain, for comparison, among the first $J\wedge b$
 ordinary children only those whose step in the moving frame is at
 least $-c$. Here $J$ is the ordinary count.
 Choose fixed $b,c$ so that
-$\E(J\wedge b)\Pr(V+v\ge-c)>1$ with a uniform positive margin.
-This is possible by supercriticality and the Gaussian limit in II. Starting with $c''N$
+$\E\sum_{j\le J\wedge b}\one_{\{V_j+v\ge-c\}}>1$ with a uniform
+positive margin. This follows by monotone convergence and
+supercriticality in I and by the Gaussian limit in II. Starting with $c''N$
 particles, at each step the count above the successively lowered floors
 dominates the sum of these independent bounded successes capped at $N$.
 A fixed growth factor strictly between one and their mean holds up to
@@ -1958,7 +2174,8 @@ test yields $(\beta_1\beta_2)^{-1}\log(p\cdot z^{\beta_1\beta_2})$.
 
 \subsection{Integer observations and the marking argument}
 \begin{proof}[Proof of Theorem~\ref{thm:integer} and Proposition~\ref{prop:triangle}]
-First take integer cuts whose limiting ages are distinct and positive.
+First take integer cuts at or after $n_0$ whose limiting ages are
+distinct and positive.
 
 At each cut give the particles present independent marks uniform in
 $\{1,\ldots,m_1\}$ and append to their previous marks, in forward chronological
@@ -2031,6 +2248,25 @@ of any discrepancy in the group. For cuts with limiting age zero compare to the
 terminal singleton partition and a cut of fixed scaled age $\delta>0$, then let
 $\delta\downarrow0$. Thus repeated and zero limiting ages require no comparison immediately
 after marking. This also covers arbitrary rounding at the endpoints.
+
+It remains to compare $0$ and $n_0$. Assign independent uniform marks
+to the founders at zero. At $n_0$ the largest share of canonical
+weight carried by a single founder tends to zero in probability.
+Indeed Lemma~\ref{lem:founders} applies to $g$, replacing it by the
+canonical shape costs at most $C_A\mu_{n_0}(1)$ in total, and
+$Z_{n_0}$ is bounded below on the localization. Let its failure
+probability tend to zero. Given the unmarked forest up to $n_0$,
+the variance bound above now applies to the \emph{founder} shares.
+Thus the marked proportions at $n_0$ tend to the uniform vector.
+Equation~\eqref{eq:32} from $n_0$ to the terminal observation and
+the same collision estimate give the one-cut limit at zero.
+This is also the limit at $n_0$, since $n_0/L^3\to0$. Hence
+\[
+                \Pr\{\Pi_N(0)\ne\Pi_N(n_0)\}\longrightarrow0
+\]
+by the expected block-count argument. Every intervening cut is
+sandwiched between these two partitions for the same terminal draw.
+This proves the joint assertion.
 \end{proof}
 
 \subsection{A noninteger terminal time for Brownian motion}
@@ -2042,7 +2278,8 @@ members. We therefore propagate the colour counts over the last
 fraction of a unit before comparing any cuts.
 
 \begin{proof}[Proof of Theorem~\ref{thm:continuous}]
-Write $\tau_N=n+v_0$. First keep all earlier cuts integral, with
+Write $\tau_N=n+v_0$, $n$ integral, $0\le v_0<1$. First keep all
+earlier cuts integral and at or after $n_0$, with
 strictly positive distinct limiting ages. From the last marking time
 $r$ to $n$ there is then a positive limiting gap on the cubic scale.
 The resulting finite palette is inherited throughout $[r,n+v_0]$ and
@@ -2144,8 +2381,12 @@ $\|C_{n+v_0}^i-\bar p_n^i\|_1\to0$. Apply \eqref{eq:32} up to $n$ in the last
 gap of the marking argument, using these terminal counts.
 This proves the assertion for integral earlier cuts.
 
-Finally bracket each real cut between its neighbouring integer times,
-using $n_0$ and the terminal observation at the ends when needed.
+The same argument with founder marks inherited at $n_0$ gives the
+one-cut limit at zero by Lemma~\ref{lem:founders}. As for integer
+observations, all cuts before $n_0$ can therefore be replaced by
+$n_0$ with vanishing error for this draw. Bracket each remaining
+real cut between its neighbouring integer times, using the terminal
+observation at the right end when needed.
 For the \emph{same} terminal sample the partitions are ordered by
 refinement. At positive limiting age the expected block counts at the
 two brackets have the same limit. At age zero use again a fixed small
@@ -2243,10 +2484,11 @@ displacement irregularity. \end{proof}
 We first record how far the potential in Proposition~\ref{prop:triangle}
 can be varied. Take a smooth nonnegative $w$ supported on
 $[b,b']\subset(0,1)$ and positive inside, with arbitrary fixed integral
-$\gamma>0$. Use \eqref{eq:1} with
-$m_D=m_0/(1-\gamma D^{-2})$. The mean added count is
-$m_D\gamma D^{-2}$, so the total mean is still $m_D$.
-The conclusion of the proposition holds with this $U(y)=\int_{-\infty}^y w(u)\,du$.
+$\Gamma_w>0$. Use \eqref{eq:1} with
+$m_D=m_0/(1-\Gamma_w D^{-2})$. The mean added count is
+$m_D\Gamma_w D^{-2}$, so the total mean is still $m_D$.
+The conclusion of the proposition holds for the potential
+$U(y)=\int_{-\infty}^y w(u)\,du$.
 
 Here are the changes in the estimates. Rounding in \eqref{eq:5}
 costs a relative $O(De^{-(1-b')D})$ in the batch size.
@@ -2268,12 +2510,15 @@ are exponentially small, and the total tilted mass is bounded on
 the localization event.
 
 The inner variance estimate \eqref{eq:13} uses only the cutoff and
-bounded mean. The ordinary wave is unchanged. In \eqref{eq:23}
+bounded mean. In Lemma~\ref{lem:founders} the lower integration
+limit for the batch second moment changes by
+$O(e^{-(1-b')D})$ from $(x-A)/D$, leaving the $D^{-4}$ bound
+unchanged. At fixed times use $e^{(1-b)D}$ in place of $e^{D/5}$. The ordinary wave is unchanged. In \eqref{eq:23}
 the integral already includes the full density $w$ of the added
 mean divided by $m_D/D^2$. Use a compact neighbourhood of $[b,b']$
 inside $(0,1)$ in \eqref{eq:24}. Off it the same two exponential
 bounds apply, and at the top the added mean fraction is
-$\gamma D^{-2}$. The Dirichlet and heat estimates require only a
+$\Gamma_w D^{-2}$. The Dirichlet and heat estimates require only a
 fixed smooth bounded potential and a positive spectral gap.
 Thus the coefficient in \eqref{eq:25} is still \eqref{eq:4}, and
 the transition and sampling argument applies without change.
@@ -2282,7 +2527,21 @@ Fix $a>0$. For $n\ge3$ let $w_n$ be a smooth probability density
 supported on $[1/n,2/n]$ and positive inside, and let $U_n$ be its
 integral from the left. At fixed $n$ the rate for $\lambda U_n$
 is continuous in $\lambda\ge0$ by shooting and starts at $\pi^2a$.
-In fact
+The rate is strictly increasing. Indeed, for $\lambda_2>\lambda_1$
+let $f_i$ be the positive $L^2$-normalized ground states and $E_i$
+their eigenvalues. Then
+\[
+ (f_2'f_1-f_2f_1')'=\frac{2}{a}
+   \big[(\lambda_2-\lambda_1)U_n-(E_2-E_1)\big] f_1 f_2 .
+\]
+The Wronskian vanishes at both endpoints. The bracket is nondecreasing
+and nonconstant, so it changes sign from negative to positive.
+Thus the Wronskian is negative throughout the interior, and $f_2/f_1$
+decreases strictly. Equal norms imply $f_2'(0)>f_1'(0)$.
+Apply \eqref{eq:4}. This argument works for every nonconstant
+nondecreasing potential.
+
+The upper endpoint of the range for this profile is
 \[
                   \lim_{\lambda\to\infty}\alpha_{\lambda U_n}(a)
                             =a\pi^2 n^3 .
@@ -2317,16 +2576,16 @@ the final mean in advance.
 \emph{One law for all the rates.}
 List these countably many profiles as $v_j$ with each occurring
 infinitely often. Include also the density of \sect{strip} infinitely
-often. Write $\gamma_j=\int v_j$ and $V_j^*(y)=\int_{-\infty}^y v_j(u)\,du$.
+often. Write $\Gamma_j=\int v_j$ and $V_j^*(y)=\int_{-\infty}^y v_j(u)\,du$.
 As in \eqref{eq:34}, start with two children and add independent
 batches $K_j$ at increasing sizes $N_j$, using profile $v_j$ and
 the previous bounded law as base. Set $D_j=D(N_j)$,
-$m_j=m_{j-1}/(1-\gamma_j/D_j^2)$ and $a_j=2\log m_j$.
+$m_j=m_{j-1}/(1-\Gamma_j/D_j^2)$ and $a_j=2\log m_j$.
 
 At stage $j$ require total variation error below $2^{-j}$ from the
 coalescent of speed $\alpha_{V_j^*}(a_{j-1})$ for all $k,d\le j$,
 all integer terminal times with
-$1/j\le(\tau_N-n_0)/L^3\le j$, and all $d$ integer cuts in the
+$1/j\le\tau_N/L^3\le j$, and all $d$ integer cuts in the
 allowed range, comparing at their actual scaled ages. For fixed
 $j$ this follows as $N\to\infty$ from the extended proposition. A violating sequence has a subsequence with convergent horizon and
 ages, and the limiting coalescent is stochastically continuous on
@@ -2337,21 +2596,21 @@ a finite state space. Also impose
 \]
 The probability decays exponentially in $D_j$ for the fixed profile.
 
-Finally take $D_j\ge2^{j+4}$ so large that $\gamma_j D_j^{-1/j}\le2^{-j}$
+Finally take $D_j\ge2^{j+4}$ so large that $\Gamma_j D_j^{-1/j}\le2^{-j}$
 and require every positive value of $K_j$ to exceed the maximum
 possible preceding sum $2+\sum_{i<j}K_i$ and to satisfy
 \[
  \sup_{K_j\le r\le 2K_j,\ r\in\mathbb N}g_*(r)
-       \le 2^{-j} D_j^2/(1+\gamma_j).
+       \le 2^{-j} D_j^2/(1+\Gamma_j).
 \]
 Indeed the least positive batch grows exponentially at each fixed
 stage and $\log(2K_j)\le 2D_j$ on that event.
 The means converge to a finite $m_\infty$ since
-$\sum \gamma_j/D_j^2<\infty$. Thus $\xi=2+\sum K_j$ is finite almost
+$\sum \Gamma_j/D_j^2<\infty$. Thus $\xi=2+\sum K_j$ is finite almost
 surely. On the event that $j$ is the last positive batch,
-$K_j\le\xi\le 2K_j$. Using $\E K_j=m_j\gamma_j/D_j^2$, its contribution
+$K_j\le\xi\le 2K_j$. Using $\E K_j=m_j\Gamma_j/D_j^2$, its contribution
 to $\E[\xi g_*(\xi)]$ is at most $2m_j2^{-j}$, and that to the
-$q$th logarithmic moment is $O_q(\gamma_j D_j^{q-2})$, summable for
+$q$th logarithmic moment is $O_q(\Gamma_j D_j^{q-2})$, summable for
 each fixed $q<2$, $q\ge0$. The event of no batches costs a finite
 constant. The repeated original profile forces divergence at $q=2$
 by the lower bound in the proof of Theorem~\ref{thm:failure}.
@@ -2365,12 +2624,28 @@ a successively later occurrence whose stage rate is within a further
 $1/r$. These stages eventually cover every fixed sample size, number
 of cuts and positive limiting horizon. Continuity in the speed and
 ages gives the asserted joint laws.
+
+For the shorter scale, choose successively later stages $j_i\ge i^3$
+with stage rates $c_i\in(i,i+1)$, for all sufficiently large integers
+$i$. This is possible by density at $a_\infty$ and convergence on
+each repeated profile. Relabel their population sizes as $N_i^*$ and
+put $L_i=\log N_i^*$, $b_i=L_i^3/c_i$. Our growth requirement on
+$D_{j_i}$ gives $c_i=o(L_i)$, so $L_i^2=o(b_i)$ and $b_i=o(L_i^3)$.
+If $\tau_{N_i^*}/b_i\to T\in(0,\infty)$, then
+$\tau_{N_i^*}/L_i^3$ lies in $[1/j_i,j_i]$ eventually.
+The same total variation estimate compares the array to the
+standard coalescent at the exact ages $(\tau_{N_i^*}-s)/b_i$.
+It applies also at ordinary cubic horizons, where every fixed
+positive limiting cubic age now gives one block with probability
+tending to one. This gives the endpoint one for the pair.
+At a vanishing cubic age on this subsequence one must still specify
+the age relative to $b_i$.
 \end{proof}
 
 Theorem~\ref{thm:speeds} still holds if $g_*$ is nondecreasing and only
 $\liminf_{n\to\infty}g_*(n)/(\log n)^2=0$. Indeed at stage $j$
 take arbitrarily large integers $m$ for which this ratio is below
-$2^{-j-2}/(1+\gamma_j)$, and take $N_j$ largest with $D_j\le\log m$.
+$2^{-j-2}/(1+\Gamma_j)$, and take $N_j$ largest with $D_j\le\log m$.
 The mesh of $D(N)$ tends to zero, so $D_j\sim\log m$ and
 $2K_j\le 2e^{D_j}/D_j\le m$. Monotonicity gives the required supremum
 bound, and all other stage conditions hold for sufficiently large $m$.
@@ -2379,6 +2654,92 @@ $\Phi$ with $\Phi(0)=0$ guarantees even convergence of the Gaussian
 pair probability at cubic age one for all finite-mean laws on $\{2,3,\ldots\}$, then necessarily
 $\Phi(n)\ge c_0' n(\log n)^2$ eventually for some $c_0'>0$.
 Apply the preceding observation to $g_*(n)=\Phi(n)/n$.
+
+\subsection{The cost of changing the clock}\label{sub:cost}
+
+Can one keep a fixed increase in speed while moving the batch
+profile towards the upper end to save on the logarithmic moment?
+For the clocks in \eqref{eq:4} a direct comparison rules this out.
+
+\begin{proposition}[Cost of a batch profile]\label{prop:cost}
+For a smooth nonnegative $w$ compactly supported in $(0,1)$ put
+$U(y)=\int_0^y w(u)\,du$ and $B_j=\int_0^1(1-u)^j w(u)\,du$.
+Let $\Lambda$ be the principal eigenvalue in \eqref{eq:2} with
+coefficient $a>0$. Then
+\begin{equation*}\tag{C}\label{eq:cost}
+ 1\le\frac{\alpha_U(a)}{\pi^2a}
+ \le\left(\frac{2\Lambda}{a\pi^2}\right)^{3/2}
+ \le\left(1+\frac{4B_3}{3a}\right)^{3/2}.
+\end{equation*}
+The coefficient $4/3$ in the bound in terms of $B_3/a$ cannot
+be decreased, even for profiles of arbitrarily small mass.
+\end{proposition}
+
+\begin{proof}
+The lower bound is \eqref{eq:4}. Take the positive ground state $f$
+of unit $L^2$ norm and put $k=\sqrt{2\Lambda/a}\ge\pi$.
+Until the first zero of the comparison sine,
+\[
+ f(y)=\frac{f'(0)}{k}\sin(ky)
+       +\frac{2}{ak}\int_0^y\sin(k(y-z))U(z)f(z)\,dz
+ \ \ge\ \frac{f'(0)}{k}\sin(ky).
+\]
+Squaring and integrating to $\pi/k$ gives
+$1\ge\pi f'(0)^2/(2k^3)$. Now use $\alpha_U=af'(0)^2/2$.
+The first sine on $(0,1)$ gives the other bound by Rayleigh's principle,
+\[
+ \Lambda-a\pi^2/2\le 2\int_0^1 U(y)\sin^2(\pi y)\,dy
+ \le 2\pi^2\int_0^1 U(y)(1-y)^2\,dy=2\pi^2B_3/3 .
+\]
+
+For sharpness let $E(s,\lambda)$ be the principal eigenvalue on
+$(s,1)$ with potential $\lambda U$ fixed in the original coordinates.
+By the boundary variation in \eqref{eq:22},
+$\partial_s E(0,\lambda)=\alpha_{\lambda U}(a)$.
+The shooting argument in Section~\ref{sub:long} permits commuting
+derivatives. At zero intensity the potential variation is
+\[
+ \partial_\lambda E(s,0)=
+ \frac{2}{1-s}\int_s^1 U(y)
+  \sin^2\!\left(\frac{\pi(1-y)}{1-s}\right)dy .
+\]
+Differentiate at $s=0$. With $r=\pi(1-y)$ the resulting integrand
+is $2U(y)(\sin^2 r+r\sin(2r))$. Hence
+\[
+ \left.\frac{d}{d\lambda}\alpha_{\lambda U}(a)\right|_{\lambda=0}
+       =2\pi^2 B_3+O(B_5).
+\]
+For nonzero profiles supported in $(1-\eta,1)$ we have
+$B_5\le\eta^2 B_3$. Compare right derivatives in \eqref{eq:cost}
+for $\lambda w$ and then let $\eta\downarrow0$.
+\end{proof}
+
+For the batch count $K$ in \eqref{eq:1}, allowing the general
+profiles of this section,
+\[
+ \frac{\E[K(\log^+ K)^2]}{m_D}
+     =\int_{\mathrm{supp}(w)} \left(\frac{\log k_D(u)}D\right)^2w(u)\,du
+       \longrightarrow B_2
+\]
+at fixed profile. For varying profiles we can avoid any uniform
+limit in this formula. Let $B_{3,j}$ denote $B_3$ for $v_j$.
+On its support $k=k_{D_j}(u)\ge1$, so
+$D_j(1-u)\le\log k+\log(2D_j)$ by rounding. Since
+$0\le\log k\le D_j$, cubing and using
+$(x+y)^3\le4(x^3+y^3)$ for $x,y\ge0$ gives
+\[
+ B_{3,j}\le
+   \frac{4}{m_j}\E[K_j(\log^+K_j)^2]
+       +\frac{4\log^3(2D_j)}{D_j},
+\]
+where we used $\Gamma_j<D_j^2$ in the last term.
+If $\E[\xi(\log\xi)^2]$ were finite, then
+$\sum_j\E[K_j(\log^+K_j)^2]$ would be finite by $K_j\le\xi$
+and $\sum_j K_j\le\xi$. Thus $B_{3,j}\to0$ and the stage rates
+would approach $\pi^2a_\infty$ by \eqref{eq:cost}.
+This excludes a fixed speed
+gap by this construction. It gives no general convergence theorem
+at the second logarithmic moment.
 
 \section{Why label rules need care on a lattice}\label{sec:ties}
 
@@ -2496,8 +2857,8 @@ against any particular chronological tie order.
 Throughout this section use either fixed model of
 Theorem~\ref{thm:integer}, or experiment II with its base law fixed.
 In this section $\alpha$ denotes the speed of the chosen experiment,
-namely $\pi^2 a$ in I and $\alpha_U$ from \eqref{eq:4} in II. A window starts at or
-after $n_0$ on a fixed bounded cubic horizon.
+namely $\pi^2 a$ in I and $\alpha_U$ from \eqref{eq:4} in II. A window starts at a nonnegative deterministic time on a fixed
+bounded cubic horizon.
 
 \subsection{Two ways to observe a family}
 Consider first the sample drawn at $\tau_N$ and an earlier window
@@ -2534,9 +2895,9 @@ and $\beta=e^{-\alpha h}$,
 Indeed the left sides are the probabilities with replacement of a
 single block and of two specified distinct pairs, respectively.
 The replacement cost vanishes. These limits are uniform over
-deterministic $s\in[n_0,n_0+TL^3]$ for each fixed bound on the rounding.
+deterministic $s\in[0,n_0+TL^3]$ for each fixed bound on the rounding.
 Otherwise a violating sequence would have a subsequence with
-$(s-n_0)/L^3$ convergent, and the theorems would apply to that
+$s/L^3$ convergent, and the theorems would apply to that
 subsequence on a fixed enlarged horizon.
 
 \subsection{The pair-weighted intensity}
@@ -2584,7 +2945,7 @@ the array distance is at most $M^{-4}$ for every $k\le M$, and
      &\le M^{-4}.
  \end{aligned}
 \]
-The suprema range over deterministic $s\in[n_0,n_0+TL^3]$,
+The suprema range over deterministic $s\in[0,n_0+TL^3]$,
 with each family measured over a window of length $hL^3+O(1)$
 for a fixed rounding bound. We use the same bound in the array
 approximation, which is uniform by the moving-cut statements.
@@ -2603,13 +2964,14 @@ $M^{-4}$ for large $M$. The bounds above give \eqref{eq:intensity} along this me
 as well, since $M^{-4}/h\to0$.
 
 A physical mesh interval has length $\Delta=hL^3+O(1)$ with
-$L^2\ll\Delta\ll L^3$. When $b$ blocks remain, the conditional
+$L^2=o(\Delta)$ and $\Delta=o(L^3)$. When $b$ blocks remain, the conditional
 probability that a specified $j$ of them alone merge in the next
 backward interval, given the partition history already observed, is
 \begin{equation}\label{eq:mesh}
 \alpha(\Delta/L^3) I_{bj}+o(\Delta/L^3)
 \end{equation}
-in mean absolute error on histories with $b$ blocks. Two distinct
+in $L^1$ after multiplication by the indicator that the observed
+history ends with $b$ blocks. Two distinct
 nonsingleton groups have probability $o(\Delta/L^3)$ in the same
 sense. To see this, write $P_H,Q_H$ for the two history marginals
 and $P',Q'$ for their next-step kernels. Then
@@ -2636,6 +2998,404 @@ Mark each block independently with probability $x$ and merge the
 marked blocks if at least two were marked. For a specified group the
 test $x^j(1-x)^{b-j}$ gives \eqref{eq:rate}, and the total effective intensity is
 finite by the pair bound \cite{Pitman}.
+
+\section{A third logarithmic moment}\label{sec:log}
+
+We give the changes to the proof for the fixed walk. At the lower
+edge we need simultaneous control of a cubic number of generations.
+At the upper edge we must match a wave to an eigenfunction with a
+summable error. For the first problem we sum squared kernels over
+all observation times of one family. For the second we spread the
+matching over an interval and use the centring of the tilted step.
+In the iid case the same third logarithmic moment pays for both.
+
+We work under \eqref{eq:weaker}. We use its tail bound on $Y_*$
+only for the simultaneous bin estimate. The rest requires just
+the third logarithmic moment of $Y_1$ and the tilted tails.
+The free mean and localization through \eqref{eq:11}, including
+the bound on $M_t$, used only the tilted law, the cap and the
+shortage estimate. We use these bounds unchanged.
+
+\subsection{A bound simultaneous in the terminal time}
+We first prove \eqref{eq:14} with $1+y-\ell_t$ replaced by
+$(1+y-\ell_t)^3$ and the same deletion conclusion. Two consequences
+of the last-entrance argument for \eqref{eq:10} will be useful.
+For each integer $k$, summing over the fixed horizon,
+\begin{equation*}\tag{O}\label{eq:occupy}
+ \sum_s\E[\one_{E_s}\mu_s([k,k+1))]\le C_{A,T}(1+k_+).
+\end{equation*}
+In fact at each time the bound is $C_{A,T}\rho_s(1+k_+)$.
+For bins above the floor use the final lower distance in
+\eqref{eq:7}, \eqref{eq:9} and the same convolution of sources.
+The part below the floor has mass at most $\rho_s$.
+Likewise a unit bin in $[0,H]$ at distance $|d|$ from $D$ costs
+at most $C_{A,T}\rho_s(1+|d|)$ using the upper distance.
+Here and below we can stop earlier at the mass bound.
+
+Use the same hot and cold tags as in Section~\ref{sub:concentration}.
+The return budget there still holds. For hot parents at $x\le3D/4$
+separate families with $Y_*>e^{D/8}$. Their total output weight
+over the whole horizon before upper exits has expectation
+$o(D^{-3})\sum_s\E[\one_{E_s}\mu_s(1)]=o(D^{-1})$ by \eqref{eq:11}.
+The other family outputs are at most $Ce^{-D/8}$ each. Their
+conditional variance in the cutoff test is exponentially small
+by multiplication by the conditional first moment and summation
+over parents. Their conditional mean is bounded by the unrestricted
+one. Parents above $3D/4$ contribute exponentially little to the
+test in summed expectation by the tilted tail. Thus the original
+hot-weight recursion holds with nonnegative extra errors whose sum
+is $o_{\Pr}(D^{-1})$. This suffices on every diffusive interval.
+Returns below $D/4$ still have exponentially small total weight.
+
+For the cold recursion we need only upper bounds. Test the terminal
+bins $[y,y+1]$ at $y=\ell_t+j$, $j$ a nonnegative integer up to
+$\lceil D/8\rceil$. This covers arbitrary bins by at most two grid
+bins. For a child at $z$ at time $s+1$, let $Q_{s+1,t,y}(z)$ be
+its mean continuation per unit weight to that bin, restricted to the
+cold strip $[\ell_i,2D/3]$ at every observation including $s+1$.
+Set it to zero unless $s+1\le t\le s+\lceil D^2\rceil$.
+These tests are deterministic. For $l=t-s-1\ge0$, \eqref{eq:7}
+with the forward factor omitted gives
+\[
+ Q_{s+1,t,y}(z)\le
+ C(1+y)(1+l)^{-1}\exp(-c|z-y|/\sqrt{1+l}),
+\]
+including $l=0$ by enlargement of $C$. It follows that
+\begin{equation*}\tag{K}\label{eq:kernelbudget}
+ \sum_{t,y}\frac{Q_{s+1,t,y}(z)^2}{(1+y)^6}
+                         \le \frac{C}{(1+z_+)^2}.
+\end{equation*}
+For $z\ge2$ and $y\ge z/2$ sum $(1+y)^{-4}$ on the grid
+and $(1+l)^{-2}$ in time. For $y<z/2$ use
+$\sum_{l\ge0}(1+l)^{-2}e^{-cz/\sqrt{1+l}}\le C z^{-2}$,
+by grouping $1+l$ in dyadic intervals. For smaller $z$ both sums
+are bounded.
+
+For each actual cold parent at $x$ form the vector of all these
+free child tests, with entries
+\[
+        \sum_j e^{z_j-D} Q_{s+1,t,y}(z_j)/(1+y)^3,\qquad
+                         z_j=x+V_j+v .
+\]
+By \eqref{eq:kernelbudget} and the triangle inequality its Euclidean
+norm is at most $C u_x$, where
+\[
+       u_x=\frac{e^{x-D}Y_*}{1+x_+},\qquad \lambda_x=D^3 u_x .
+\]
+Indeed $1+x_+\le(1+(z_j)_+)(1+(-V_j)_+)$.
+Discard the entire vector if $\lambda_x>1$. With probability tending
+to one no such discard occurs before the upper exits. Moreover the
+sum of the remaining vectors minus their conditional means has norm
+$o_{\Pr}(D^{-3})$.
+
+Here is the estimate proving both assertions. Sum over all actual
+cold parents before the exits, using predictable indicators. The
+expected number of discards plus $D^6$ times the second moment of
+the centred sum is bounded by
+\[
+ C\,\E\sum_{s,x}
+ \E_s\big[\one_{\{\lambda_x>1\}}+
+                   \lambda_x^2\one_{\{\lambda_x\le1\}}\big] .
+\]
+The inner expectation is over the fresh family at $x$.
+The second moment uses orthogonality of vector martingale
+differences, revealing parents successively. Put
+$h_*(z)=\min(z,z^{-1})$ for $z>0$ and $h_*(0)=0$.
+The bracket equals $\lambda_x h_*(\lambda_x)$.
+Within a unit bin $\lambda_x$ is comparable to $\lambda_k$ for
+the same family. Pulling out the parent weight and using
+\eqref{eq:occupy} therefore bounds the display by
+\[
+       C D^3 \E\left[Y_*\sum_{k\le 2D/3} h_*(\lambda_k)\right].
+\]
+For each fixed positive $Y_*$ the ratios
+$\lambda_{k+1}/\lambda_k$ are at least $e/2>1$, so the sum is
+bounded. On $Y_*\le e^{D/5}$ it is exponentially small by the
+upper endpoint. The display tends to zero by \eqref{eq:weaker}.
+
+Iterate the cold recursion from $\max(0,t-\lceil D^2\rceil)$
+for each terminal test. The conditional means after discarding
+are bounded above by the usual free means. In this iteration the
+coefficient of the centred one-step error is exactly the deterministic
+continuation just used, since deletions are omitted for an upper
+bound. This includes cold parents below the floor, whose means enter
+as sources. Thus the total additional error is simultaneously
+$o_{\Pr}(D^{-3})(1+y)^3$. Since
+$D^{-3}(1+y)^3\le C\rho_t(1+y-\ell_t)^3$ for $y\ge\ell_t$,
+the initial, source and return bounds in
+Section~\ref{sub:concentration} give the claimed bin estimate.
+The upper count tail now costs $C_K(1+B)^3e^{-B}+o(1)$.
+This proves the deletion assertion and gives the modified $U_t^+$.
+
+\subsection{Interior paths and founder weights}
+Fix $2/3<\nu<1$. In every inner comparison in
+Sections~\ref{sec:prep} and~\ref{sec:mix}, including the initial
+roots for relaxation, replace $D-M\log D$ by $C_*=D-D^\nu$.
+The scaled ceiling still tends to one. On inner paths only,
+suppress a family if $Y_1>e^{D^\nu/2}$. The retained tilted
+increment measure is a subprobability dominated by the old one,
+missing mass $\delta_D=o(D^{-3\nu})$. Its kernel is independent of
+the starting position apart from translation. For a parent at
+$x\le C_*$ the retained total weight is at most $C e^{-D^\nu/2}$.
+Consequently the conditional-mean martingale proof of \eqref{eq:12}
+gives variance at most
+\[
+            C_q n e^{-D^\nu/2}\mu_{\rm start}(1)
+                 \qquad(n\le qD^2)
+\]
+for these inner sums. The same estimate at one step gives all
+polynomial tolerances in the interval argument. In particular
+tie errors and the tests with the recorded cutoffs are unchanged.
+
+The cost of the missing mass must be estimated on the scale of
+the endpoint event. A path in an interval of length at most $qD^2$
+loses at most $C_q D^2\delta_D=o(1)$ in total mass by a union bound.
+Thus the interior invariance principle and the short initial block
+in Section~\ref{sub:thresholds} are unaffected, using the remaining
+$O(D^{-2})$ endpoint bound in the latter. The free first block
+there can still be taken with the full tilted law.
+
+For entrance estimates over $n\asymp D^2$ with one endpoint at
+bounded distance from a fixed floor, a missing increment at step
+$j$ costs at most $C\delta_D/\sqrt j$ for a start at that edge,
+using survival before the step. Thus the loss to a compact interior
+interval is $O(D\delta_D)=o(D^{-1})$. In the reverse direction,
+ending in a fixed bin near the floor, for $j>n/2$ use reverse
+survival after the step and a free interval bound on the earlier
+sum. The loss per step is at most
+$C\delta_D/(D\sqrt{1+n-j})$. For $j\le n/2$ use the remaining
+kernel bound $C D^{-2}$ from \eqref{eq:7}, omitting the forward
+factor. The total loss is $O(\delta_D)=o(D^{-2})$.
+The latter argument is uniform over starting points and also applies
+to the compact tests above $-J_0$ in Section~\ref{sub:paths}.
+There we start from $\one_{G_s}\mu_s$, whose expected mass is
+$O(D^{-1})$ by \eqref{eq:11}, giving a loss of $o(D^{-3})$. This compares nested free paths and needs no independence
+of a displacement from the suppression event in its own family.
+All upper comparisons still use the full law.
+
+For Lemma~\ref{lem:founders} put $d=D-x\ge-A$. In the centred
+increment retain only families with $Y_1\le e^{d/2}$, and within
+them only children with $V_j\ge-d_+$. The latter restriction costs
+at most $C_A e^{-cd_+}$ in mean per unit parent weight, by the
+upper distance in \eqref{eq:8} and the exponential tail of $W$.
+Indeed the cost is bounded by a constant times
+$\E[(1+d_++|W|)\one_{\{W<-d_+\}}]$. With this restriction the
+family test is bounded by $C_A(1+d_+)e^{-d}Y_1$.
+After division by the parent weight, the retained second moment is
+at most $C_A(1+d_+)^2e^{-d/2}\E Y_1$. Discarding the larger families
+costs at most
+\[
+             C_A(1+d_+)\E[Y_1\,\one_{\{Y_1>e^{d/2}\}}]
+\]
+in mean in the same units. These bounds have summable unit-bin
+suprema with weight $1+d_+$. For the last one interchange the sum
+and expectation and use \eqref{eq:weaker}.
+The upper-distance estimate after \eqref{eq:occupy} and the cap
+below zero bound their total expected costs from $r$ to $n_0$
+by $C_{A,T}\sum_{s=r}^{n_0}\rho_s$.
+Use the second moment for retained martingale differences and Markov's
+inequality for the total discarded output on that interval. The
+fixed-time argument and the additive bounds in Lemma~\ref{lem:founders}
+now prove the same conclusion. This also completes the changes to
+preparation and to the count comparison, once the lower bound on $Z$
+has been established.
+
+\subsection{The first moment of the source}
+Condition S of \cite{BIM} holds. Indeed the first logarithmic
+condition follows from \eqref{eq:weaker}. For the second, the sum
+$Z_-=\sum_j(-V_j)_+e^{V_j}$ satisfies
+\[
+ \E[Z_-\log^+ Z_-]
+ \le \E[Z_-\log^+Y_1]+\E[Z_-^2/Y_1]
+ \le \tfrac12\E[Y_1(\log^+Y_1)^2]+\tfrac32\E W^2 ,
+\]
+using $\log^+(ab)\le\log^+a+b$ for $a,b>0$ and weighted Cauchy--Schwarz,
+with zero ratios interpreted as zero.
+Thus the construction of $F$ and its first-order asymptotic
+remain valid.
+
+The role of the next moment is already visible in the renewal
+source of Buraczewski, Iksanov and Mallein \cite[Section~6]{BIM}.
+Their $G$ is our $b$ after reflection. Here the two exponential
+tails of the tilted step allow a short criterion that also gives
+uniform bounds for the modified deficits.
+
+\begin{lemma}[Moments of the source]\label{lem:criterion}
+Assume a positive interior critical tilt of positive curvature
+and the branching identity for $h$ in \sect{wave}, with
+$F(s)=e^s h(s)\sim s$ at infinity and $0\le h\le1$.
+No family moment in \eqref{eq:walk}, \eqref{eq:log} or
+\eqref{eq:weaker} is assumed. For $q\ge0$,
+\[
+ \int_0^\infty (1+s)^q b(s)\,ds<\infty
+ \quad\Longleftrightarrow\quad
+ \E[Y_1(1+\log^+Y_1)^{q+2}]<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Consider real deficits in $[0,1]$ at the children bounded by
+$C(1+(s-V_j)_+)e^{V_j-s}$. This includes the wave,
+its smoothed version in \eqref{eq:18} and the product shapes below,
+with bounded shifts absorbed in $C$. For $s\ge0$, removing the
+children with $V_j<-s$ changes the scaled difference between the
+sum and union by at most $C e^{-cs}$ in expectation. Indeed the
+difference increases by at most the sum of the added deficits, and
+$\E[(1+s+|W|)\one_{\{W<-s\}}]\le C e^{-cs}$.
+The remaining sum is at most $C(1+s)e^{-s}Y_1$.
+Apply the telescoping bound $S\min(2,S)$ of Lemma~\ref{lem:source},
+splitting at $Y_1=e^{s/2}$. The expected nonlinear error scaled
+by $e^s$ is at most
+\[
+ B_*(s)=C e^{-cs}+C(1+s)^2e^{-s/2}\E Y_1+
+      C(1+s)\E[Y_1\,\one_{\{Y_1>e^{s/2}\}}].
+\]
+For the wave this bounds $b(s)$. Integrating with weight $(1+s)^q$
+gives sufficiency by Tonelli's theorem.
+
+Conversely, for large $s$ and $V_j\le s/2$ the actual wave satisfies
+$e^s h(s-V_j)\ge c s e^{V_j}$ by its asymptotic. On $Y_1>e^{2s}$
+the scaled union is at most $e^s\le c s Y_1/2$. The difference is
+nonnegative on all other families. Hence
+\[
+ b(s)\ge \tfrac c2 s\,\E[Y_1\,\one_{\{Y_1>e^{2s}\}}]
+                     -c s\Pr\{W>s/2\}.
+\]
+The last term is exponentially small. Integration gives necessity.
+\end{proof}
+
+Lemma~\ref{lem:criterion} with $q=1$ identifies the third logarithmic
+moment of $Y_1$ as the exact condition for this source integral. Its necessity for convergence of
+genealogies does not follow. Returning to \eqref{eq:weaker}, $b$
+is exponentially small on the left as before, and the bound in
+the proof gives
+\begin{equation*}\tag{S}\label{eq:sumsource}
+ \sum_{j\ge0}(1+j)\sup_{[j,j+1]} (|b|+B_*)<\infty .
+\end{equation*}
+Indeed the sum inside the expectation is bounded by
+$C Y_1(1+\log^+Y_1)^3$. The same weighted summability holds for
+$b*\zeta_P$, with uniformly vanishing tails for $P\ge1$, by the
+Schwartz bounds and translation of unit bins. This proves
+\eqref{eq:19} with the same compact-set argument.
+
+\subsection{A localized inverse and a smooth join}
+The transform $B$ now has a first derivative from the right at the
+imaginary axis, given by its moment integral. We need the following
+replacement for \eqref{eq:16}. For each fixed $P$ write $R_P(s)$
+for $F_P(s)$ minus the displayed linear and periodic terms there,
+with coefficients \eqref{eq:15}. Then
+\begin{equation*}\tag{J}\label{eq:join}
+ R_P(s)=o(1),\qquad
+ \E[(1+|W|)|R_P(s-W)-R_P(s)|]=o(1/s)
+                        \qquad(s\to\infty).
+\end{equation*}
+
+To prove this, invert the multiplier
+$\widehat\zeta(\xi/P)/M(\epsilon+i\xi)$, $\epsilon>0$ small.
+On a neighbourhood of the cutoff support subtract from $1/M(z)$
+the principal parts at the finitely many resonances there,
+\[
+       \frac{2/a}{(z-i\omega)^2}
+              -\frac{4\mathfrak m_3/a^2}{z-i\omega}.
+\]
+The analytic remainder times the cutoff has a uniformly Schwartz
+inverse. Each pole term has the damped half-line inverse of
+Section~\ref{sub:fourier} convolved with $\zeta_P$. Thus the inverse
+multipliers are bounded by $C_P(1+s_+)$ and converge pointwise
+to a function $G_P$. Since $e^{-\epsilon s}b(s)$ converges to $b$
+in $L^1((1+|s|)ds)$, the transform identity on the positive line
+gives $F_P=b*G_P$ by dominated convergence.
+
+Replacing each convolved half-line polynomial by its whole-line
+convolution on $s>0$ and zero on $s<0$ gives
+\[
+ G_P(s)=\one_{\{s>0\}}\sum_\omega
+            (A_\omega s+C_\omega)e^{i\omega s}+r_P(s),
+\]
+where $r_P$ is bounded and rapidly decreasing at both ends.
+Here $A_\omega=2\widehat\zeta(\omega/P)/a$, and
+$C_0=-4\mathfrak m_3/a^2$ by evenness.
+In the convolution against $b(t)$ extend the range $t<s$ of
+the polynomial terms to the whole line. The error tends to zero
+by the first absolute moment. As in Section~\ref{sub:fourier},
+$F_P(s)/s\to1$ gives $B(0)=a/2$ and $B(i\omega)=0$ for nonzero
+resonances by varying $P$. The resulting constants are exactly
+\eqref{eq:15} with the cutoff factors.
+
+It remains to estimate differences of the errors.
+The convolution $b*r_P$ is $o(1/s)$ by splitting at $t=s/2$.
+For each omitted integral over $t\ge s$, a shift from $s$ to $s-W$
+with $|W|\le s/2$ leaves the oscillatory factor unchanged since
+$e^{-i\omega W}=1$. On the common tail the linear term changes by
+at most $C_P|W|$. On the interval between the two endpoints the
+polynomial is at most $C_P(1+|W|)$ in modulus. The difference is
+therefore bounded by
+$C_P(1+|W|)\int_{s/2}^\infty |b(t)|\,dt=o(1/s)(1+|W|)$.
+For larger $|W|$ use the linear growth bound and the exponential
+tail. This proves \eqref{eq:join}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:log}]
+Let $J=\log D$ and $\chi(d)=\chi_0(d/J)$, where the smooth
+function $\chi_0$ is one up to $1$, zero from $2$ on, and takes
+values in $[0,1]$. At $x>R$ use the shape
+\[
+       \chi(d) T_{P,l}(d)+(1-\chi(d))f_l^*(D-d),\qquad d=D-x ,
+\]
+retaining the zero prescription at $x\le R$. Monotonicity in
+$\lambda$, the derivative bounds and the comparisons with $g$
+persist by convexity. Put $A_l(d)=T_{P,l}(d)-f_l^*(D-d)$ using
+the full-line extension of the second term. On $J/4\le d\le4J$,
+\eqref{eq:20} and the upper-zero expansion give
+\[
+ A_l(d)=R_P(d-l)+O_{[P]}(J^3/D^2+J/D)=o(1).
+\]
+All bounds are uniform for $l$ in the chosen compact interval.
+For $J/2\le d\le3J$ put $Z'=W+v$. Equation~\eqref{eq:join} gives
+\[
+       \E\big[|Z'|\,|A_l(d-Z')-A_l(d)|\big]=o(1/J).
+\]
+Indeed the deterministic expansion error is $o(1/J)$, shifting
+$F_P$ by $v$ costs $O_{[P]}(v(1+J))$ on the enlarged interval by
+differentiation of the convolution, and $|Z'|>J/4$ costs
+exponentially little by the tilted tail and the growth bounds in
+Section~\ref{sub:residual}.
+
+On $J/2\le d\le3J$ compute first with the full-line interior
+formula, before clipping at the lower zero. The linear residual
+of the join differs from the corresponding mixture of residuals by
+\[
+  e^v\E\big[(\chi(d-Z')-\chi(d)) A_l(d-Z')\big]=o(J^{-2}).
+\]
+To see the gain, replace the last factor by $A_l(d)$ at cost
+$o(J^{-2})$ by the preceding difference bound. Taylor's formula
+and $\E Z'=v$ bound the mean cutoff change by $O(v/J+J^{-2})$.
+The remaining factor is $o(1)$. Thus even after summing with the
+upper-distance weights in \eqref{eq:10}, the cost tends to zero.
+Outside $[J/2,3J]$ crossing the join from either side requires
+a step of order at least $J$ on the top side or $d/3$ on the
+interior side. The corresponding integrated errors are negligible
+by the exponential tail. Clipping subtracts precisely the same lower tail of $f_l^*$
+as in Section~\ref{sub:residual}, since $\chi(D-x)=0$ for $x\le R$.
+
+On the joining interval apply the nonlinear bound only to the
+actual joined deficits in $[0,1]$. Its cost is summably small by
+\eqref{eq:sumsource}. The top linear error
+there is bounded by the convolved source, the seam tail of
+\eqref{eq:18} and $O_{[P]}(v(1+J))$. In the interior use the same
+summable bound for the nonlinear error throughout $d>2J$.
+For parents below $R$ the direct tilted-tail bound and the compact
+linear limit still apply. Hence the proof of \eqref{eq:26} goes
+through in its stated order of limits. No rate in the first
+assertion of \eqref{eq:join} is required.
+
+In \eqref{eq:27} and the Laplace tail estimate of
+\sect{genealogy}, replace $1+R$ in the upper bounds by $(1+R)^3$
+because of the new bin estimate. The choice $\epsilon=e^{-R}$,
+$H_{\rm L}=e^R$ still makes the errors vanish. The lower-exit
+argument, relaxation, threshold tests and terminal count comparison
+now give \eqref{eq:32}, with the interior changes proved above.
+The marking argument, including the founder comparison, proves the
+claim. The consequences in \sect{windows} follow as well.
+\end{proof}
 
 \section{Examples and finite checks}\label{sec:examples}
 
@@ -2684,9 +3444,42 @@ The difference $u\kappa'(u)-\kappa(u)$ increases strictly for $0<u<1$ and tends 
 infinity as $u\uparrow1$ by the simple pole of $M$. Consequently $1/2<\theta<1$ and
 $\E e^{2\theta X}=\infty$. In particular an untruncated one-child second-moment
 argument would fail. In \eqref{eq:12} we clip each weight before taking the power,
-and in Section~\ref{sec:wave} the generating function controls the
+and in Lemma~\ref{lem:source} a fractional power controls the
 nonlinear remainder. The proof of tightness of the lowest count quantiles uses a displacement
 floor, so the infinite negative mean creates no missing moment assumption.
+
+\subsection{A finite family with infinite mean size}
+Choose $n\ge1$ with probability $2^{-n}$ and place $2^n$ children
+at displacement $-2n\log 2$. Independently add one child at $2\log 2$
+with probability $1/9$, and one at zero with probability $2/9$.
+Then $\E\xi=\infty$, while the total weight at $\theta=1$ is bounded
+by $2^{-n}+4+1$. The mean weight as a function of $u>0$ is
+\[
+             e^{\kappa(u)}
+             =\sum_{n\ge1}4^{-nu}+\tfrac19\,4^u+\tfrac29 .
+\]
+Its value and first derivative at one are $1$ and $0$. Hence
+\eqref{eq:walk} holds with $a=(128/27)(\log 2)^2$, using
+$\sum_{n\ge1}n^2 4^{-n}=20/27$. A power moment of the unweighted
+count would exclude these families.
+
+\subsection{A distinction between the two logarithmic conditions}
+For $n\ge3$, with mutually exclusive probabilities
+$p_n=c e^{-n}/(n^4(\log n)^2)$, place $k_n=\lfloor ne^n\rfloor$
+children at $-\log n$. Otherwise place no such children. Write
+$A=\sum_n p_n k_n/n$ and $B=\sum_n p_n k_n(\log n)/n$.
+Add independent Bernoulli children at zero and one with probabilities
+$1-A-B$ and $B/e$. Take $c>0$ small. At $\theta=1$ the mean weight
+is one and its derivative vanishes. The curvature is positive and
+the mean weight is finite for every positive tilt. Strict convexity
+also gives $\E\xi>1$.
+On the event indexed by $n$, $Y_1\asymp e^n$ and
+$Y_*\asymp e^n\log n$. Thus the third logarithmic moment of $Y_1$
+is finite by $\sum_n1/(n(\log n)^2)<\infty$, while that of $Y_*$
+diverges as $\sum_n1/(n\log n)$. Nevertheless the tail
+in \eqref{eq:weaker} before multiplication by $u^3$ is
+$O(u^{-3}/\log u)$, by summing over $n\ge u/2$ for large $u$.
+This family satisfies \eqref{eq:weaker} but fails \eqref{eq:log}.
 
 \subsection{A finite example with a fixed ceiling}
 Take increments $-1,0,1$ with probabilities $1/4,1/4,1/2$. From $2$
@@ -2724,12 +3517,16 @@ the deterministic two-child base. The limiting mean in
 Section~\ref{sec:counter} is different. No numerical tolerance or
 computed choice of subsequence enters the proof.
 
-\clearpage
-\section{Formalization}\label{sec:formal}
-This is a partial formalization (Stage~1).
-Across its 568 theorems and 343 definitions or abbreviations, the Lean~4
-companion records only \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound} as axiom dependencies.
+\section{Scope of the formalization}\label{sec:formal}
+The archived Lean~4 companion uses independent displacements.
+Its critical-walk lemmas assume a power moment of the count.
+Its joint-limit reductions use cuts at or after $n_0$.
+The estimates for dependent families,
+the passage to time zero, the strict monotonicity of the clock and
+the shorter time scale in Theorem~\ref{thm:speeds} are analytic,
+as are Theorem~\ref{thm:log} and Proposition~\ref{prop:cost}.
+The recorded axiom dependencies are confined to \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The Lean~4 theorem \texttt{pure\_log\_law} gives an unconditional construction
 of an offspring law with $\xi\ge2$ satisfying $\E[\xi(\log\xi)^r]<\infty$
@@ -2764,8 +3561,9 @@ and the sine and boundary derivative formulas), and the joint
 Gaussian partition limit for each bounded base law on counts at least
 two and each fixed profile and positive intensity in \sect{counter}.
 Under these assumptions one law works for every finite speed in the
-stated range. For each speed one subsequence works for all the integer
-observations of Theorem~\ref{thm:integer} and all permutations of
+stated range. For each speed one subsequence works for the integer
+observations of Theorem~\ref{thm:integer} with cuts at or after $n_0$
+and all permutations of
 the children preserving parentage. The pair cluster set also contains
 the endpoint one. No infinite-speed joint law is asserted.
 
@@ -2779,7 +3577,7 @@ of the logarithmic second moment remains open here.
 
 For finite samples Lean verifies the full Bolthausen--Sznitman partition
 generator with rates~\eqref{eq:rate} and diagonal $-(b-1)$ for $b\ge1$.
-For the walk it proves a finite renewal identity for the source in
+For the independent-step walk it proves a finite renewal identity for the source in
 \sect{wave} and, in the nonlattice case, bounds $\E\cos(tW_0-c)$
 strictly below one uniformly on compact sets of $(t,c)$ with $t\ne0$.
 
@@ -2802,7 +3600,6 @@ infinite-population limits remain analytic.
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
-\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \small
@@ -2819,6 +3616,11 @@ J.~Berestycki.
 \href{https://www.stats.ox.ac.uk/~berestyc/Articles/EBP18_v2.pdf}{Topics
 on branching Brownian motion}.
 EBP XVIII lecture notes, 2014, Sections~9.1.1 and~9.1.3.
+
+\bibitem{NB}
+N.~Berestycki.
+\href{https://arxiv.org/abs/0909.3985}{Recent progress in coalescent theory}.
+\emph{Ensaios Matem\'aticos} \textbf{16} (2009), 1--193.
 
 \bibitem{BBS}
 J.~Berestycki, N.~Berestycki and J.~Schweinsberg.
